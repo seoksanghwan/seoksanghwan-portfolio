@@ -22,12 +22,10 @@ export const metadata: Metadata = {
 };
 
 const isPreview = process.env.VERCEL_ENV === 'preview';
-const themeInit = "try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch{}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
+    <html lang="ko">
       <body className="antialiased">
         {!isPreview && <>
         <Script

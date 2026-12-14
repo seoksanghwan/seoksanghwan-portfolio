@@ -8,23 +8,17 @@
   --logo-backing: transparent; --overlay: rgb(20 26 38 / .46);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root {
     color-scheme: dark;
     --surface: #141414; --canvas: #0c0c0c; --ink: #f2f1ef; --muted: #bbbbb8;
     --line: #353534; --accent: #e0d5c4; --selection: #2a2723; --photo: #20201f;
     --logo-backing: #f3f6fb; --overlay: rgb(0 0 0 / .68);
   }
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --surface: #141414; --canvas: #0c0c0c; --ink: #f2f1ef; --muted: #bbbbb8;
-  --line: #353534; --accent: #e0d5c4; --selection: #2a2723; --photo: #20201f;
-  --logo-backing: #f3f6fb; --overlay: rgb(0 0 0 / .68);
-}
 
 @layer base {
   body { margin: 0; background: var(--surface); color: var(--ink); font: 15px/1.6 Geist, "IBM Plex Sans KR", system-ui, sans-serif; }
-  button, select { font: inherit; }
+  button { font: inherit; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   a { color: inherit; }
@@ -47,9 +41,9 @@
 .site-navigation a[aria-current="page"] { font-weight: 600; }
 .site-links { display: grid; gap: 4px; border-top: 1px solid var(--line); margin-top: 24px; padding-top: 19px; font-size: 12px; color: var(--muted); }
 .site-links a:hover { text-decoration: underline; }
-.theme-control { display: flex; align-items: center; gap: 7px; width: fit-content; margin-top: 10px; font-size: 12px; color: var(--muted); }
-.theme-control select { padding: 3px 7px; background: var(--canvas); border: 1px solid var(--line); color: var(--ink); border-radius: 5px; }
-.mobile-theme { display:none; }
+
+
+
 .portfolio-page { padding: 36px 44px 32px; }
 .page-title { font-size: 34px; letter-spacing: -.045em; line-height: 1.14; margin: 0 0 18px; font-weight: 700; }
 .page-caption { color: var(--muted); font-size: 14px; margin: -10px 0 18px; }
@@ -138,8 +132,8 @@
   .site-profile span { display: flex; align-items: baseline; gap: 12px; }
   .site-links, .site-navigation .nav-caption { display: none; }
   .site-navigation { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 10px; text-align: center; }
-  .mobile-theme { display: block; }
-  .mobile-theme .theme-control { margin-top: 0; }
+
+
   .portfolio-page { padding: 26px 28px 24px; }
   .project-grid, .highlight-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
@@ -147,7 +141,7 @@
   .site-sidebar { padding: 10px 16px 8px; }
   .site-navigation a { font-size: 13px; }
   .site-profile span { display: block; }
-  .theme-label { display: none; }
+
   .portfolio-page { padding: 20px 16px 24px; }
   .page-title, .page-section > .profile-name { font-size: 28px; }
   .desktop-break { display: none; }
