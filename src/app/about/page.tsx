@@ -9,6 +9,9 @@ import {
   EducationSection,
 } from '@/components/about';
 
+// Refresh the ongoing tenure instead of freezing it at build time.
+export const revalidate = 3600;
+
 export default function AboutPage() {
   return (
     <div className="career-container px-5 py-5">
