@@ -17,6 +17,6 @@ export const highlights = [
   },
   {
     "metric": "보안 취약점 7건 차단",
-    "description": "세션 토큰 노출, 오픈 리다이렉트, CSRF 등 사내 코드 감사 대응"
+    "description": "인증·세션·로그 처리와 의존성에 대한 사내 코드 감사 대응"
   }
 ];
