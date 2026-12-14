@@ -103,9 +103,9 @@
 .project-card { padding: 16px; display: flex; flex-direction: column; gap: 9px; }
 .project-card h2 { min-height: 2.7em; }
 .project-card:hover { border-color: var(--accent); }
-.project-card .project-cover { width: 100%; aspect-ratio: 16/9; overflow: hidden; display: grid; place-items: center; background: var(--canvas); border: 1px solid var(--line); border-radius: 5px; }
+.project-card .project-cover { width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden; display: grid; place-items: center; background: var(--canvas); border: 1px solid var(--line); border-radius: 5px; }
 .project-card:nth-child(4n + 2) .project-cover { background: var(--photo); }
-.project-cover img { width: 100%; height: 100%; object-fit: cover; }
+.project-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .project-cover span { color: var(--muted); text-align: center; font-size: 11px; line-height: 1.8; }
 .project-cover strong { display: block; font-weight: 500; letter-spacing: .16em; }
 .project-description { color: var(--muted); font-size: 13px; line-height: 1.55; }
@@ -126,11 +126,38 @@
 .case-result { padding: 12px; margin-top: 15px; background: var(--selection); border-radius: 6px; color: var(--accent); font-size: 18px; }
 .case-result strong { display: block; }
 .modal-actions { display:flex; justify-content: flex-end; }
-.detail-cover { width: 100%; max-height: 360px; object-fit: cover; border-radius: 6px; margin-block: 12px; }
+.portfolio-dialog.project-dialog { --detail-gutter: 28px; padding: 0; }
+.project-dialog-toolbar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; padding: 8px var(--detail-gutter); border-bottom: 1px solid var(--line); background: var(--surface); }
+.project-dialog-toolbar .project-date { font-size: 13px; }
+.project-dialog-toolbar button { flex: none; min-height: 44px; }
+.project-dialog-content { padding: 20px var(--detail-gutter) 32px; }
+.project-dialog-content > h2 { margin: 0 0 10px; font-size: clamp(20px, 4vw, 29px); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.project-dialog-lead { margin: 12px 0; font-size: 15px; color: var(--muted); line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.project-dialog-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 14px 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--selection); color: var(--accent); }
+.project-dialog-result span { font-size: 12px; font-weight: 600; }
+.project-dialog-result strong { font-size: 16px; }
+.detail-cover { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; object-position: center; border: 1px solid var(--line); background: var(--canvas); border-radius: 8px; margin-block: 16px; }
 .markdown-body.portfolio-markdown { margin-top: 18px; color: var(--ink); background: var(--surface); --bgColor-default: var(--surface); --bgColor-muted: var(--canvas); --fgColor-default: var(--ink); --fgColor-muted: var(--muted); --borderColor-default: var(--line); --fgColor-accent: var(--accent); overflow-wrap: anywhere; }
 .markdown-body.portfolio-markdown a { color: var(--accent); text-decoration: underline; }
 .markdown-body.portfolio-markdown pre,.markdown-body.portfolio-markdown code { background: var(--photo); color: var(--ink); }
 .markdown-body.portfolio-markdown pre code span { color: inherit; }
+.project-dialog .portfolio-markdown { font-family: inherit; font-size: 15px; line-height: 1.72; word-break: keep-all; margin-top: 24px; }
+.project-dialog .portfolio-markdown :is(h1,h2,h3,h4,h5,h6) { color: var(--ink); border: 0; padding: 0; margin: 24px 0 8px; font-weight: 700; line-height: 1.4; }
+.project-dialog .portfolio-markdown :is(h1,h2,h3) { font-size: 19px; }
+.project-dialog .portfolio-markdown :is(h4,h5,h6) { font-size: 16px; }
+.project-dialog .portfolio-markdown > :is(h1,h2,h3):not(:first-child) { border-top: 1px solid var(--line); padding-top: 18px; }
+.project-dialog .portfolio-markdown p { margin: 0 0 12px; }
+.project-dialog .portfolio-markdown :is(ul,ol) { padding-inline-start: 1.35em; margin-bottom: 12px; }
+.project-dialog .portfolio-markdown ul { list-style: disc; }
+.project-dialog .portfolio-markdown ol { list-style: decimal; }
+.project-dialog .portfolio-markdown li::marker { color: var(--accent); }
+.project-dialog .portfolio-markdown li + li { margin-top: 7px; }
+.project-dialog .portfolio-markdown li > p { margin: 0; }
+.project-dialog .portfolio-markdown blockquote { margin: 12px 0; padding: 12px 14px; border-inline-start: 3px solid var(--accent); border-radius: 0 6px 6px 0; background: var(--selection); color: var(--ink); }
+.project-dialog .portfolio-markdown blockquote > :last-child { margin-bottom: 0; }
+.project-dialog .portfolio-markdown figure { margin: 12px 0 18px; }
+.project-dialog .portfolio-markdown img { display: block; max-width: 100%; height: auto; margin-inline: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
+.project-dialog .portfolio-markdown figcaption { margin-top: 6px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .page-message { padding: 32px 0; color: var(--muted); }
 @media (max-width: 1199px) {
   .site-shell { grid-template-columns: minmax(0,1fr); }
@@ -169,4 +196,8 @@
   .skill-table > div { grid-template-columns: 1fr; gap: 2px; }
   .portfolio-dialog { padding: 16px; }
   .portfolio-dialog h2 { font-size: 23px; }
+  .portfolio-dialog.project-dialog { --detail-gutter: 16px; }
+  .project-dialog-content { padding-top: 14px; }
+  .project-dialog .portfolio-markdown { font-size: 14px; }
+  .project-dialog .portfolio-markdown :is(h1,h2,h3) { font-size: 17px; }
 }
