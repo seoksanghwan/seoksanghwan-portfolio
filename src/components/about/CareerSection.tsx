@@ -34,7 +34,7 @@ const careerComponents: Components = { h4: ({ children }) => <h3>{children}</h3>
 
 function getEmployments(): Employment[] {
   const tenure = getDuration(currentCareerStart, null, true);
-  return careerMarkdown.replace('{tenure}', tenure).split(/^### /m).filter(Boolean).flatMap((entry) => {
+  return careerMarkdown.replace('{tenure}', tenure).split(/^### /m).filter(Boolean).flatMap<Employment>((entry) => {
     const [heading, ...blocks] = entry.trim().split('\n\n');
     if (heading.startsWith('이전 경력')) {
       return blocks.flatMap((block) => block.split('\n')).filter(Boolean).map((line) => {
