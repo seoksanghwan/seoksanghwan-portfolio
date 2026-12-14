@@ -1,4 +1,3 @@
-import { careerData } from '@/lib/consts/career';
 import {
   ProfileHeader,
   AboutSection,
@@ -8,6 +7,9 @@ import {
   Highlights,
   EducationSection,
 } from '@/components/about';
+
+// Refresh the ongoing tenure instead of freezing it at build time.
+export const revalidate = 3600;
 
 export default function AboutPage() {
   return (
@@ -25,10 +27,10 @@ export default function AboutPage() {
         </AboutSection>
 
         <AboutSection title="경력">
-          <CareerSection careers={careerData} />
+          <CareerSection />
         </AboutSection>
 
-        <AboutSection title="학력 및 기타">
+        <AboutSection title="학력 및 교육">
           <EducationSection />
         </AboutSection>
       </div>

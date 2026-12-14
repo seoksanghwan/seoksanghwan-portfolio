@@ -1,22 +1,22 @@
 export const highlights = [
   {
-    metric: '구독 취소율 35% → 22%',
-    description: '구독 라이프사이클 상태 제어 로직 설계',
+    "metric": "구독 취소율 35% → 22%",
+    "description": "구독 일시정지·연간 전환·카드 갱신 흐름 재설계"
   },
   {
-    metric: '전환율 +6%p · 매출 $128K',
-    description: 'AWS Evidently·GA4 A/B 테스트 직접 기획·실행',
+    "metric": "유료 전환율 3.8% → 6.5%, 매출 $128K 증가",
+    "description": "트라이얼 CTA A/B 테스트 직접 기획·실행"
   },
   {
-    metric: '로딩 40% · 빌드 30% 개선',
-    description: 'Lambda@Edge 파이프라인 설계, Next.js 마이그레이션 리딩',
+    "metric": "리뉴얼 오픈 후 신규 월 구독 +39%",
+    "description": "2026년 8~11월, 전년 같은 기간 대비"
   },
   {
-    metric: '컴포넌트 재사용률 50% 향상',
-    description: 'Storybook·Chromatic 기반 디자인 시스템 아키텍처 설계',
+    "metric": "페이지 로딩 40% 개선",
+    "description": "Lambda@Edge 이미지 리사이징 도입"
   },
   {
-    metric: '운영 리소스 연간 150시간 절감',
-    description: '5개 서비스 SSO 통합 및 학생 인증 자동화',
-  },
+    "metric": "보안 취약점 7건 차단",
+    "description": "세션 토큰 노출, 오픈 리다이렉트, CSRF 등 사내 코드 감사 대응"
+  }
 ];
