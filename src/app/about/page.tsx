@@ -9,7 +9,7 @@ export default function AboutPage() {
       <h1 className="page-title">About</h1>
       <section className="about-hero" aria-label="소개와 대표 사례">
         <p className="eyebrow">프론트엔드 개발자 · 경력 8년</p>
-        <p className="about-lead">결제·구독처럼 매출이 걸린 화면을 5년 넘게<br className="desktop-break" /> 설계·운영해 온 8년차 개발자입니다.</p>
+        <p className="about-lead">결제·구독처럼 매출이 걸린 화면을<br className="hidden max-[599px]:inline" /> 5년 넘게<br className="desktop-break" /> 설계·운영해 온<br className="hidden max-[599px]:inline" /> <span className="whitespace-nowrap">8년차 개발자입니다.</span></p>
         <FeaturedCases />
       </section>
       <section className="page-section" aria-labelledby="about-name">
