@@ -3,7 +3,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { ProjectPost } from '@/types';
-import { projectPresentation } from '@/lib/consts/project-presentation';
 import { ProjectModal } from './ProjectModal';
 import { ProjectCard } from './ProjectCard';
 
@@ -30,11 +29,10 @@ export function ProjectList({ posts }: { posts: ProjectPost[] }) {
 
   const visible = useMemo(() => posts
     .filter((project) => !selectedTags.length || project.tags.some((tag) => selectedTags.includes(tag)))
-    .sort((a, b) => (projectPresentation(a.title)?.order ?? 999) - (projectPresentation(b.title)?.order ?? 999)
-      || Number(b.featured) - Number(a.featured) || a.priority - b.priority), [posts, selectedTags]);
+    .sort((a, b) => a.priority - b.priority), [posts, selectedTags]);
 
-  const featured = visible.slice(0, 6);
-  const others = visible.slice(6);
+  const featured = visible.filter((project) => project.featured);
+  const others = visible.filter((project) => !project.featured);
   const renderGrid = (projects: ProjectPost[], offset: number) => (
     <ul className="project-grid">
       {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={offset + index} onClick={() => setSelectedProject(project)} />)}
@@ -53,8 +51,9 @@ export function ProjectList({ posts }: { posts: ProjectPost[] }) {
           </div>}
         </div>
       )}
-      {featured.length ? renderGrid(featured, 0) : <p className="page-message">표시할 프로젝트가 없습니다.</p>}
-      {others.length > 0 && <><h2 className="project-subtitle">그 외 작업</h2>{renderGrid(others, 6)}</>}
+      {featured.length > 0 && renderGrid(featured, 0)}
+      {visible.length === 0 && <p className="page-message">표시할 프로젝트가 없습니다.</p>}
+      {others.length > 0 && <><h2 className="project-subtitle">그 외 작업</h2>{renderGrid(others, featured.length)}</>}
       {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
     </>
   );
