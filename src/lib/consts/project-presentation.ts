@@ -13,8 +13,8 @@ const cards = [
   },
   {
     match: /(?:트라이얼|cta|trial).*a\s*\/\s*b|a\s*\/\s*b.*(?:트라이얼|cta|trial)/i,
-    summary: '트라이얼 CTA 실험을 직접 기획·실행해 유료 전환을 개선.',
-    metric: '유료 전환율 3.8% → 6.5%',
+    summary: '트라이얼 버튼 문구 A/B 테스트로 트라이얼 전환을 개선.',
+    metric: '트라이얼 전환율 12% → 18%',
     note: 'CTA 실험 비교 그래픽',
   },
   {
