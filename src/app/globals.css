@@ -5,14 +5,14 @@
   color-scheme: light;
   --surface: #fff; --canvas: #fafbfc; --ink: #1f2632; --muted: #555e6e;
   --line: #dce1e9; --accent: #40547c; --selection: #e9edf5; --photo: #f1f3f7;
-  --logo-backing: transparent; --overlay: rgb(20 26 38 / .46);
+  --overlay: rgb(20 26 38 / .46);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --surface: #141414; --canvas: #0c0c0c; --ink: #f2f1ef; --muted: #bbbbb8;
     --line: #353534; --accent: #e0d5c4; --selection: #2a2723; --photo: #20201f;
-    --logo-backing: #f3f6fb; --overlay: rgb(0 0 0 / .68);
+    --overlay: rgb(0 0 0 / .68);
   }
 }
 
@@ -79,17 +79,24 @@
 .skill-table dt { color: var(--accent); font-weight: 600; }
 .skill-table dd { color: var(--muted); }
 .portfolio-footer { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; color: var(--muted); font-size: 12px; }
-.career-stack { display: grid; gap: 14px; }
-.career-card { padding: 16px; }
-.career-card h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; line-height: 1.35; }
-.company-mark { flex: none; object-fit: contain; border-radius: 4px; background: var(--logo-backing); }
-.career-copy { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.career-timeline { --career-tile: 88px; position: relative; display: grid; gap: 28px; }
+.career-timeline::before { position: absolute; content: ""; left: 5px; top: 18px; bottom: 40px; width: 1px; background: var(--line); }
+.career-timeline-item { position: relative; display: grid; grid-template-columns: var(--career-tile) minmax(0, 1fr); align-items: start; gap: 22px; padding-left: 26px; }
+.career-timeline-item::before { content:""; position:absolute; left: 0; top: 16px; width: 11px; height: 11px; background: var(--accent); outline: 2px solid var(--surface); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); border-radius: 50%; }
+.company-mark-tile { display:grid; place-items:center; width: var(--career-tile); aspect-ratio:1; padding: 10px; border: 1px solid #e1e3e7; border-radius: 12px; background:#fff; }
+.company-mark { display:block; max-width:100%; height: auto; object-fit:contain; }
+.career-entry { min-width:0; padding-bottom: 4px; }
+.career-entry h2 { display:flex; align-items:baseline; flex-wrap:wrap; gap: 3px 10px; font-size: 21px; font-weight: 700; line-height: 1.35; overflow-wrap:anywhere; }
+.career-entry h2 span { color: var(--muted); font-size: 14px; font-weight: 500; }
+.career-period { color:var(--muted); font-size:13px; line-height:1.5; margin-bottom: 3px; }
+.career-summary { margin-top: 6px; font-size: 15px; line-height: 1.55; color:var(--ink); word-break:keep-all; }
+.career-copy { color: var(--muted); font-size: 14px; line-height: 1.65; margin-top: 15px; padding-top: 2px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .career-copy h3 { color: var(--accent); font-size: 16px; font-weight: 700; margin-top: 14px; }
 .career-copy h3 + p { margin-top: 3px; }
 .career-copy p, .career-copy ul { margin-top: 8px; }
 .career-copy ul { display: grid; gap: 6px; list-style: disc; padding-inline-start: 17px; }
 .career-copy li::marker { color: var(--accent); }
-.career-logo-line { display: flex; align-items: flex-start; gap: 8px; margin-left: -17px; }
+.career-card { padding: 16px; }
 .education-card p + p { margin-top: 5px; }
 .education-card { color: var(--muted); font-size: 14px; }
 .project-grid { list-style:none; padding: 0; margin: 0; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
@@ -138,6 +145,15 @@
   .project-grid, .highlight-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 599px) {
+  .career-timeline { --career-tile: 58px; gap: 22px; }
+  .career-timeline::before { left: 3px; bottom: 34px; }
+  .career-timeline-item { gap: 11px; padding-left: 14px; }
+  .career-timeline-item::before { left: -1px; width: 9px; height: 9px; }
+  .company-mark-tile { border-radius: 9px; padding: 7px; }
+  .career-entry h2 { font-size: 17px; }
+  .career-entry h2 span, .career-period { font-size: 12px; }
+  .career-summary { font-size: 13px; }
+  .career-copy { font-size: 13px; }
   .site-sidebar { padding: 10px 16px 8px; }
   .site-navigation a { font-size: 13px; }
   .site-profile span { display: block; }
