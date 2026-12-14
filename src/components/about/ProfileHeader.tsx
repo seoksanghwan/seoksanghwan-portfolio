@@ -13,7 +13,7 @@ export const ProfileHeader = () => (
     />
     <div className="w-full flex gap-10 items-center max-md:flex-col max-md:gap-5 max-md:items-start">
       <div>
-        <h3 className="text-[3rem] font-medium">프론트엔드 개발자</h3>
+        <h3 className="text-[3rem] font-medium"><span className="break-keep">프론트엔드 개발자 · 경력 8년</span></h3>
         <h2 className="text-[4rem] font-bold">석상환</h2>
       </div>
       <ul className="flex flex-col gap-3 text-[1.7rem]">
@@ -24,7 +24,7 @@ export const ProfileHeader = () => (
           {contact.phone}
         </ContactLink>
         <ContactLink icon={faGithub as IconProp} href={contact.github}>
-          github
+          GitHub
         </ContactLink>
         <ContactLink icon={faLinkedinIn as IconProp} href={contact.linkedin}>
           LinkedIn

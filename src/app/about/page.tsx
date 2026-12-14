@@ -1,4 +1,3 @@
-import { careerData } from '@/lib/consts/career';
 import {
   ProfileHeader,
   AboutSection,
@@ -28,10 +27,10 @@ export default function AboutPage() {
         </AboutSection>
 
         <AboutSection title="경력">
-          <CareerSection careers={careerData} />
+          <CareerSection />
         </AboutSection>
 
-        <AboutSection title="학력 및 기타">
+        <AboutSection title="학력 및 교육">
           <EducationSection />
         </AboutSection>
       </div>
