@@ -26,8 +26,8 @@ function mapNotionPageToPost(page: any): ProjectPost {
   const { properties, cover, id, url: notionUrl } = page;
   return {
     id,
-    title: properties.Name?.title[0]?.plain_text || '제목 없음',
-    description: properties.Description?.rich_text[0]?.plain_text || '',
+    title: properties.Name?.title?.map((part: { plain_text: string }) => part.plain_text).join('') || '제목 없음',
+    description: properties.Description?.rich_text?.map((part: { plain_text: string }) => part.plain_text).join('') || '',
     // cover.file은 1시간 후 만료되는 서명된 S3 URL이라 직접 노출하지 않고
     // /api/cover-image 프록시를 거쳐 매 요청마다 최신 URL로 다시 확인한다.
     // cover.external은 만료되지 않으므로 그대로 사용한다.
