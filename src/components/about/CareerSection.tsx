@@ -1,13 +1,8 @@
 import { Career, CareerTask } from '@/types';
 import { getDuration } from '@/lib/getDuration';
 
-const introText = '복잡한 결제 흐름을 쉽게 만들고, 팀이 같은 문제를 반복해서 풀지 않도록 설계합니다.';
-
-const aboutParagraphs = [
-  '웹 퍼블리셔로 시작한 프론트엔드 개발자입니다. 화면을 구현하는 데서 그치지 않고, 디자이너와 개발자가 함께 쓰는 컴포넌트와 팀이 유지보수하기 쉬운 구조를 만듭니다.',
-  '글로벌 구독 결제 시스템을 5년간 설계·운영하며 구독 취소율을 35%에서 22%로 낮췄습니다. 트라이얼 CTA A/B 테스트에서는 유료 전환율을 3.8%에서 6.5%로 높였고, 매출 $128K를 기록했습니다.',
-  '2026년에는 프론트엔드 개발자 2인으로 Marvelous Designer 웹사이트 전면 리뉴얼을 주도했습니다. 동료와 FSD 기반 모노레포를 공동 설계했고, 오픈 후 신규 월 구독은 전년 동기 대비 39% 늘었습니다.',
-];
+const aboutText =
+  '특히 글로벌 구독 결제 파이프라인을 5년간 설계·운영하며 구독 취소율을 35%에서 22%로 낮췄고, 트라이얼 CTA A/B 테스트로 유료 전환율을 3.8%에서 6.5%로 올려 매출 $128K를 만들었습니다. 2026년에는 프론트엔드 2인 체제로 웹사이트 전면 리뉴얼을 주도해 FSD 기반 모노레포를 설계했고, 오픈 후 신규 월 구독이 전년 대비 39% 늘었습니다. 개인의 기술적 성장이 팀 전체의 시너지로 이어지는 선순환 구조를 만드는 데 집중합니다.';
 
 function CareerTaskItem({ task }: { task: CareerTask }) {
   return (
@@ -62,12 +57,7 @@ function CareerCard({ career }: { career: Career }) {
 
 export const AboutIntro = () => (
   <div className="flex flex-col gap-[10px] text-[2rem] leading-[1.6] text-[#18181c] break-keep">
-    <p>
-      <b>{introText}</b>
-    </p>
-    {aboutParagraphs.map((p, i) => (
-      <p key={i}>{p}</p>
-    ))}
+    <p>{aboutText}</p>
   </div>
 );
 

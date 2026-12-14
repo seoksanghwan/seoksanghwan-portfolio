@@ -8,8 +8,8 @@ export const highlights = [
     description: 'AWS Evidently·GA4 A/B 테스트 직접 기획·실행',
   },
   {
-    metric: '신규 월 구독 +39%',
-    description: 'Next.js 16·FSD 기반 웹사이트 리뉴얼 후 전년 동기 대비',
+    metric: '리뉴얼 후 신규 월 구독 +39%',
+    description: 'Next.js 16·FSD 기반 웹사이트 전면 리뉴얼 주도',
   },
   {
     metric: '로딩 40% · 빌드 30% 개선',
@@ -17,6 +17,6 @@ export const highlights = [
   },
   {
     metric: '컴포넌트 재사용률 50% 향상',
-    description: 'Storybook·Chromatic 기반 디자인 시스템 아키텍처 설계',
+    description: 'Storybook·Chromatic 기반 디자인 시스템 설계',
   },
 ];

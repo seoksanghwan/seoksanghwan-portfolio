@@ -11,19 +11,20 @@ export const careerData: Career[] = [
         service: 'Marvelous Designer 웹사이트 전면 리뉴얼',
         period: '2026.04 – 2026.10',
         descriptions: [
-          '프론트엔드 2인 체제에서 클라이언트 개발을 주도하고, 동료와 FSD 기반 모노레포를 공동 설계. Zod로 API 응답 검증 도입',
-          '여러 화면에 흩어져 있던 쿠폰, 라이선스 동기화, 폼 검증 로직을 공용 훅으로 통합',
-          '0원 주문, Tax ID 입력, 국가 코드 재선택, 기업 도메인 계정 제한을 포함한 결제 흐름 재구축',
-          'Claude Code·Cursor의 프로젝트 규칙과 스킬로 코드 컨벤션 적용 및 반복 작업 자동화',
-          '리뉴얼 오픈 후 신규 월 구독 전년 동기 대비 39% 증가',
+          '프론트엔드 2인 체제에서 클라이언트 개발을 주도, FSD 기반 모노레포를 동료와 공동 설계하고 Zod로 API 응답 검증 체계 도입',
+          '5~7곳에 복사돼 있던 쿠폰·라이선스 동기화·폼 검증 로직을 공용 훅으로 통합',
+          '결제 화면 재구축: 100% 쿠폰 0원 주문, Tax ID 입력, 국가 코드 거절 시 재선택, 기업 도메인 계정 차단',
+          'Claude Code·Cursor에 프로젝트 전용 Rule·Skill을 구축해 코드 컨벤션 자동 적용 및 AI 협업 워크플로우 운영',
+          '오픈 후 신규 월 구독 +39% (전년 동기 대비)',
         ],
       },
       {
         service: '사내 코드 감사 대응 및 보안 강화',
         period: '2026.10 – 2026.12',
         descriptions: [
-          '인증·세션·로그 처리 전반의 감사 결과를 바탕으로 취약점 7건 개선',
-          'Next.js 이미지 처리 관련 보안 위험과 취약 의존성 개선',
+          '로그인 세션 토큰이 HTML에 노출되던 구조를 same-origin 프록시 방식으로 바꿔 클라이언트 노출 제거',
+          '오픈 리다이렉트, 로그아웃 CSRF, X-Forwarded-For 레이트 리밋 우회, 액세스 로그의 쿠키 기록 등 취약점 7건 차단',
+          'Wiz가 지적한 Next.js 이미지 최적화 RCE 위험 및 취약 의존성 정리',
         ],
       },
       {
@@ -31,8 +32,8 @@ export const careerData: Career[] = [
         period: '2024.09 – 현재',
         descriptions: [
           '레거시 세일즈 어드민의 인보이스 작성·목록 기능을 Next.js 기반 CLOVER로 이관',
-          '미리보기·PDF·인쇄의 A4 페이지 구성을 통일하고 페이지 경계에서 항목이 잘리는 문제 해결',
-          '기간별 매출, 기업 이메일 도메인, 어뷰징 케이스 관리 화면 개발',
+          '미리보기·PDF·인쇄가 같은 A4 페이지 구성으로 나오도록 렌더링을 통일하고, 페이지 끝에서 줄이 잘리는 문제 해결 → 회계팀에서 호평',
+          '기간별 매출, 기업 이메일 도메인 관리, 어뷰징 케이스 관리 화면 개발',
         ],
       },
       {
@@ -43,7 +44,7 @@ export const careerData: Career[] = [
           '구독 일시중지, 1년 선결제 스위칭, 카드 정보 업데이트 등 복잡한 엣지 케이스를 포함한 구독 라이프사이클 상태 제어 로직 설계 → 구독 취소율 13%p(35%→22%) 감소',
           '데이터 기반 트라이얼 CTA A/B 테스트(AWS Evidently, GA4) 직접 기획 및 실행 → 트라이얼 전환율 12%→18%, 유료 전환율 3.8%→6.5%, 신규 유료 고객 552명 및 매출 $128K 달성',
           '1~99% 할인 로직 및 100% 쿠폰 적용 시 PG 모듈을 우회하는 다이렉트 라이선스 발급 예외 처리 로직 설계',
-          '기업용 스탠드얼론 라이선스 월 구독 플랜 도입',
+          '기업 스탠드얼론 라이선스 월 구독 플랜 신규 도입',
           'B2B 팀 콘솔 레거시 데이터 구조 개편 및 아카데믹 판매 플로우 구축으로 오프라인 수동 판매 업무 자동화',
         ],
       },
@@ -73,8 +74,8 @@ export const careerData: Career[] = [
           '다국어 CMS 인프라 주도적 설계: Google Spreadsheet 데이터를 JSON으로 변환해 S3에 저장하는 파이프라인을 구축하여 CX팀 문구 수정 리드타임 90% 이상 단축',
           '4개 국어 대응 시 unicode-range를 활용한 폰트 분리 로직 및 서브셋(Subset) 폰트 적용으로 국가별 렌더링 가독성 보장 및 로딩 성능 최적화',
           'SSR 환경에서 다국어 로딩 시 발생하는 FOUC(깜빡임) 이슈 제거',
-          '소프트웨어 내 Live Update 페이지에 7개 언어를 추가하고 미지원 언어는 영어로 대체',
-          '방문·구매·트라이얼·매출의 일별 추이를 자동 갱신하는 팀 공용 GA4 대시보드 구축',
+          '소프트웨어 내 Live Update 페이지 7개 언어 추가 및 미지원 언어 영어 대체',
+          '매일 자동 갱신되는 팀 공용 GA4 대시보드 구축 (방문·구매·트라이얼·매출 일별 추이)',
         ],
       },
       {
@@ -128,8 +129,8 @@ export const careerData: Career[] = [
 export const skills = {
   '핵심 기술': ['TypeScript', 'JavaScript', 'React', 'Next.js'],
   '상태·데이터': ['TanStack Query', 'Zustand', 'Zod', 'MobX'],
-  '스타일·UI': ['Tailwind CSS', 'styled-components', 'SCSS', 'Storybook'],
-  '인프라·결제': ['AWS (S3·CloudFront·Lambda@Edge)', 'Node.js', 'Docker', 'Stripe·PayPal'],
+  '스타일·UI': ['Tailwind CSS', 'Styled-components', 'SCSS', 'Storybook'],
+  '인프라·결제': ['AWS(S3·CloudFront·Lambda@Edge)', 'Node.js', 'Docker', 'Stripe·PayPal'],
   'AI 도구': ['Claude Code', 'Cursor'],
   '협업·분석': ['Git', 'GitHub Actions', 'Chromatic', 'GA4', 'Figma', 'Zendesk'],
 };
