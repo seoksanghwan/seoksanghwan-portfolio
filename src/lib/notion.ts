@@ -1,3 +1,4 @@
+import 'server-only';
 import { ProjectPost } from '@/types';
 import { Client } from '@notionhq/client';
 import { NotionToMarkdown } from 'notion-to-md';
@@ -45,9 +46,8 @@ function mapNotionPageToPost(page: any): ProjectPost {
 
 export const getBlogPosts = async (): Promise<ProjectPost[]> => {
   const databaseId = process.env.NOTION_DATABASE_ID;
-  if (!databaseId) {
-    console.error('NOTION_DATABASE_ID 환경 변수가 설정되지 않았습니다.');
-    throw new Error('Notion 설정이 올바르지 않습니다. NOTION_DATABASE_ID를 확인해 주세요.');
+  if (!databaseId || !process.env.NOTION_TOKEN) {
+    throw new Error('Notion server configuration is missing.');
   }
 
   let lastError: unknown;
@@ -70,7 +70,8 @@ export const getBlogPosts = async (): Promise<ProjectPost[]> => {
       return (response.results as any[]).map(mapNotionPageToPost);
     } catch (error) {
       lastError = error;
-      console.error(`getBlogPosts 실패 (시도 ${attempt + 1}/${NOTION_RETRY_COUNT + 1}):`, error);
+      const status = (error as { status?: number }).status;
+      console.error('Notion project query failed', { attempt: attempt + 1, status });
 
       if (attempt < NOTION_RETRY_COUNT && isRetryableNotionError(error)) {
         await sleep(NOTION_RETRY_DELAY_MS);
@@ -91,8 +92,8 @@ export const getProjectMarkdown = async (pageId: string): Promise<string> => {
     const mdString = n2m.toMarkdownString(mdblocks);
     return mdString.parent || '';
   } catch (error) {
-    console.error('Markdown 변환 중 에러 발생:', error);
-    return '';
+    console.error('Notion project detail failed', { status: (error as { status?: number }).status });
+    throw error;
   }
 };
 

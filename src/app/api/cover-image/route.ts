@@ -2,11 +2,8 @@ import { getCoverImageUrl } from '@/lib/notion';
 import { NextRequest, NextResponse } from 'next/server';
 
 // Notion이 반환하는 커버 이미지의 서명 URL은 약 1시간 후 만료된다.
-// /projects 페이지는 ISR(revalidate=3600)로 캐시되므로, 캐시된 HTML에
-// 만료된 URL이 그대로 남아있는 시간대가 생길 수 있다. 이를 막기 위해
-// <img>가 이 프록시를 거치도록 하고, 매 요청마다 Notion에서 최신 URL을
-// 다시 조회한 뒤 이미지를 스트리밍한다. 응답 자체는 만료 시간보다 짧게
-// 캐시해 Notion API 호출 빈도를 낮춘다.
+// /projects는 SSR이며, 열린 페이지에서도 커버 서명이 만료될 수 있으므로
+// 이미지는 서버에서 최신 URL을 조회해 프록시한다. 응답 캐시는 서명보다 짧게 둔다.
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const pageId = searchParams.get('pageId');

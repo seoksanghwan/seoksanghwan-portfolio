@@ -4,7 +4,6 @@ import Script from 'next/script';
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next"
 import { Navigation } from '@/components/common/Navigation';
-import { Footer } from '@/components/common/Footer';
 
 const GA_MEASUREMENT_ID = 'G-2FX7BTVKDE';
 const SITE_URL = 'https://seoksanghwan-portfolio.vercel.app';
@@ -12,6 +11,7 @@ const SITE_URL = 'https://seoksanghwan-portfolio.vercel.app';
 export const metadata: Metadata = {
   title: "석상환 | 프론트엔드 개발자 포트폴리오",
   description: "프론트엔드 개발자 석상환의 포트폴리오입니다.",
+  robots: process.env.VERCEL_ENV === 'preview' ? { index: false, follow: false } : undefined,
   openGraph: {
     title: "석상환 | 프론트엔드 개발자 포트폴리오",
     description: "프론트엔드 개발자 석상환의 포트폴리오입니다.",
@@ -21,10 +21,13 @@ export const metadata: Metadata = {
   },
 };
 
+const isPreview = process.env.VERCEL_ENV === 'preview';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
       <body className="antialiased">
+        {!isPreview && <>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
@@ -37,10 +40,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
-        <Navigation />
-        <main className="min-h-[calc(100dvh-131px)] max-h-full">{children}</main>
-        <Analytics/>
-        <Footer />
+        </>}
+        <a className="skip-link" href="#main-content">본문 바로가기</a>
+        <div className="site-shell">
+          <Navigation />
+          <main id="main-content" className="site-main">{children}</main>
+        </div>
+        {!isPreview && <Analytics />}
       </body>
     </html>
   );

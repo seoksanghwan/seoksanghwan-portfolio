@@ -1,17 +1,22 @@
+import { Suspense } from 'react';
 import { getBlogPosts } from '@/lib/notion';
 import { ProjectList, ProjectListSkeleton } from '@/components/ProjectList';
-import { Suspense } from 'react';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
-export default async function ProjectsPage() {
-  const posts = await getBlogPosts();
-
+export default function ProjectsPage() {
   return (
-    <div className="max-w-[1200px] mx-auto px-6 pt-6 pb-12">
+    <div className="portfolio-page">
+      <h1 className="page-title">Projects</h1>
+      <p className="page-caption">운영한 서비스에서 맡은 역할과 바꾼 내용을 정리했습니다.</p>
       <Suspense fallback={<ProjectListSkeleton />}>
-        <ProjectList posts={posts} />
+        <ProjectsFromNotion />
       </Suspense>
     </div>
   );
+}
+
+async function ProjectsFromNotion() {
+  const posts = await getBlogPosts();
+  return <ProjectList posts={posts} />;
 }
