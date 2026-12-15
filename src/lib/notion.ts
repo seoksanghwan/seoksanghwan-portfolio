@@ -23,7 +23,11 @@ const notion = new Client({
 const n2m = new NotionToMarkdown({ notionClient: notion });
 
 // Keep the PDF in the CMS, not in public Git history.
-const RESUME_FILE_BLOCK_ID = '437760e0-712e-8194-a8f8-ed0083b0ce47';
+const RESUME_FILE_BLOCK_ID = '437760e0-712e-814b-bc4d-f8e10e44185e';
+const RESUME_FILE_BLOCK_IDS = new Set([
+  RESUME_FILE_BLOCK_ID,
+  '437760e0-712e-8194-a8f8-ed0083b0ce47', // Previous PDF remains hidden from project details.
+]);
 const NOTION_FILE_ORIGINS = new Set([
   'https://prod-files-secure.s3.us-west-2.amazonaws.com',
   'https://s3.us-west-2.amazonaws.com',
@@ -122,7 +126,7 @@ export const getProjectMarkdown = async (pageId: string): Promise<string> => {
   try {
     if (!pageId) return '';
     const mdblocks = await n2m.pageToMarkdown(pageId);
-    const mdString = n2m.toMarkdownString(mdblocks.filter((block) => block.blockId !== RESUME_FILE_BLOCK_ID));
+    const mdString = n2m.toMarkdownString(mdblocks.filter((block) => !RESUME_FILE_BLOCK_IDS.has(block.blockId)));
     return mdString.parent || '';
   } catch (error) {
     console.error('Notion project detail failed', { status: (error as { status?: number }).status });
