@@ -1,5 +1,6 @@
 'use client';
 
+import { ServiceLogYear } from '@/components/common/ServiceLogYear';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -12,7 +13,7 @@ const pages = [
   { href: '/career', label: '경력', hint: 'Career', icon: 'M7 3v18 M7 7h12 M7 12h9 M7 17h12' },
 ];
 
-export function Navigation() {
+export function Navigation({ logYear }: { logYear: number }) {
   const pathname = usePathname();
   return (
     <header className="site-sidebar">
@@ -22,7 +23,7 @@ export function Navigation() {
           <span><strong>석상환</strong><small>프론트엔드 개발자</small></span>
         </Link>
       </div>
-      <div className="service-log-label sidebar-log">SERVICE LOG <span>2019–2026</span></div>
+      <div className="service-log-label sidebar-log">SERVICE LOG <span><ServiceLogYear initialYear={logYear} range /></span></div>
       <nav aria-label="메인 메뉴" className="site-navigation">
         <div className="nav-caption">INDEX <span aria-hidden="true">/ 03</span></div>
         {pages.map(({ href, label, hint, icon }) => (
@@ -38,7 +39,7 @@ export function Navigation() {
         <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
         <a href={resumePdfPath} target="_blank" rel="noreferrer">이력서 (PDF) ↗</a>
       </div>
-      <div className="sidebar-signature"><span>석상환</span><small>Service log / 2026</small></div>
+      <div className="sidebar-signature"><span>석상환</span><small>Service log / <ServiceLogYear initialYear={logYear} /></small></div>
     </header>
   );
 }

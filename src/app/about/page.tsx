@@ -1,3 +1,7 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { ServiceLogYear } from '@/components/common/ServiceLogYear';
+import { getServiceLogYear } from '@/lib/consts/service-log';
 import { AboutIntro, ProfileHeader } from '@/components/about';
 import { FeaturedCases } from '@/components/about/FeaturedCases';
 import { highlights } from '@/lib/consts/highlights';
@@ -13,12 +17,13 @@ const timeline = [
 ] as const;
 
 export default function AboutPage() {
+  const logYear = getServiceLogYear();
   return (
     <div className="portfolio-page about-page">
       <h1 className="page-title editorial-heading" data-path="석상환 / Portfolio">About</h1>
       <section className="about-hero" aria-labelledby="about-name">
         <div className="about-hero-lead">
-          <p className="service-log-label">SERVICE LOG <span>2019–2026</span></p>
+          <p className="service-log-label">SERVICE LOG <span><ServiceLogYear initialYear={logYear} range /></span></p>
           <p className="eyebrow">프론트엔드 개발자 · 경력 8년</p>
           <p className="about-lead"><span>결제·구독처럼 매출이 걸린 화면을</span>{' '}<span>5년 넘게 설계·운영해 온</span>{' '}<span>8년차 개발자입니다.</span></p>
           <ProfileHeader />
@@ -34,7 +39,7 @@ export default function AboutPage() {
       </section>
       <section className="about-timeline" aria-labelledby="timeline-title">
         <div className="about-timeline-heading">
-          <p className="service-log-label">THE SERVICE <span>2019–2026</span></p>
+          <p className="service-log-label">THE SERVICE <span><ServiceLogYear initialYear={logYear} range /></span></p>
           <h2 id="timeline-title">프로젝트 타임라인</h2>
         </div>
         <ol>{timeline.map(([period, title], index) => (
@@ -63,8 +68,30 @@ export default function AboutPage() {
         <h2 className="editorial-section-heading" data-section="03">소개 전문</h2>
         <AboutIntro part="body" />
       </section>
+      <section className="page-section about-career-summary" aria-labelledby="about-career">
+        <div className="section-heading">
+          <h2 id="about-career" className="editorial-section-heading" data-section="04">하나의 서비스를 오래 책임진 경험</h2>
+          <Link className="small-button" href="/career">전체 경력 ↗</Link>
+        </div>
+        <Link className="career-summary-card" href="/career" aria-label="클로버추얼패션 전체 경력 보기">
+          <div className="company-mark-tile">
+            <Image className="company-mark" src="/images/portfolio/clo.png" width={66} height={26} alt="" unoptimized />
+          </div>
+          <div className="career-summary-card-copy">
+            <p className="career-period">{currentCareerStart} – 현재</p>
+            <h3>클로버추얼패션 <span>CLO Virtual Fashion</span></h3>
+            <p className="career-summary">프론트엔드 개발자 · Marvelous Designer</p>
+            <ul className="project-tags" aria-label="담당 영역">
+              <li className="project-tag">글로벌 웹사이트</li>
+              <li className="project-tag">결제·구독</li>
+              <li className="project-tag">사내 어드민</li>
+            </ul>
+          </div>
+          <span className="career-summary-arrow" aria-hidden="true">↗</span>
+        </Link>
+      </section>
       <section className="page-section" aria-labelledby="skills">
-        <h2 id="skills" className="editorial-section-heading" data-section="04">기술 스택</h2>
+        <h2 id="skills" className="editorial-section-heading" data-section="05">기술 스택</h2>
         <dl className="skill-table">
           {Object.entries(skills).map(([group, values]) => (
             <div key={group}><dt>{group}</dt><dd>{values.join(', ')}</dd></div>

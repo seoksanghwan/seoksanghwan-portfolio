@@ -1,3 +1,4 @@
+import { getServiceLogYear } from '@/lib/consts/service-log';
 import './globals.css';
 import React from 'react';
 import Script from 'next/script';
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </>}
         <a className="skip-link" href="#main-content">본문 바로가기</a>
         <div className="site-shell">
-          <Navigation />
+          <Navigation logYear={getServiceLogYear()} />
           <main id="main-content" className="site-main">{children}</main>
         </div>
         {!isPreview && <Analytics />}
