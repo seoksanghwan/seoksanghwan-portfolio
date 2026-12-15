@@ -823,3 +823,14 @@
   position: relative;
   isolation: isolate;
 }
+
+/* The original Mailchimp wordmark is black on a transparent PNG. */
+.project-card .project-cover.project-cover-mailchimp {
+  background: #f8f4e8;
+}
+.project-cover-mailchimp img {
+  inset: 9% 8%;
+  width: 84%;
+  height: 82%;
+  object-fit: contain;
+}
