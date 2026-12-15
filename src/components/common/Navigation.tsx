@@ -22,8 +22,9 @@ export function Navigation() {
           <span><strong>석상환</strong><small>프론트엔드 개발자</small></span>
         </Link>
       </div>
+      <div className="service-log-label sidebar-log">SERVICE LOG <span>2019–2026</span></div>
       <nav aria-label="메인 메뉴" className="site-navigation">
-        <div className="nav-caption">Portfolio <span aria-hidden="true">/ 03</span></div>
+        <div className="nav-caption">INDEX <span aria-hidden="true">/ 03</span></div>
         {pages.map(({ href, label, hint, icon }) => (
           <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon} /></svg>
@@ -32,11 +33,12 @@ export function Navigation() {
         ))}
       </nav>
       <div className="site-links">
-        <div className="nav-caption">Links <span aria-hidden="true">/ 03</span></div>
+        <div className="nav-caption">LINKS <span aria-hidden="true">/ 03</span></div>
         <a href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
         <a href={resumePdfPath} target="_blank" rel="noreferrer">이력서 (PDF) ↗</a>
       </div>
+      <div className="sidebar-signature"><span>석상환</span><small>Service log / 2026</small></div>
     </header>
   );
 }

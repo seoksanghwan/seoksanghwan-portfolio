@@ -36,6 +36,9 @@ export function ProjectList({ posts }: { posts: ProjectPost[] }) {
     .filter((project) => !selectedTags.length || project.tags.some((tag) => selectedTags.includes(tag)))
     .sort((a, b) => a.priority - b.priority), [posts, selectedTags]);
 
+  const displayOrder = useMemo(() => [...posts].sort((a, b) =>
+    Number(b.featured) - Number(a.featured) || a.priority - b.priority
+  ), [posts]);
   const featured = visible.filter((project) => project.featured);
   const others = visible.filter((project) => !project.featured);
   const renderGrid = (projects: ProjectPost[], offset: number, featuredGrid = false) => (
@@ -58,7 +61,7 @@ export function ProjectList({ posts }: { posts: ProjectPost[] }) {
       {featured.length > 0 && <><h2 className="project-subtitle editorial-section-heading" data-section="01">대표 사례</h2>{renderGrid(featured, 0, true)}</>}
       {visible.length === 0 && <p className="page-message">표시할 프로젝트가 없습니다.</p>}
       {others.length > 0 && <><h2 className="project-subtitle editorial-section-heading" data-section={featured.length ? "02" : "01"}>그 외 작업</h2>{renderGrid(others, featured.length)}</>}
-      {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
+      {selectedProject && <ProjectModal project={selectedProject} number={displayOrder.findIndex(({ id }) => id === selectedProject.id) + 1} onClose={() => setSelectedProject(null)} />}
     </>
   );
 }

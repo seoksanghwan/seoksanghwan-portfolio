@@ -18,6 +18,7 @@ export default function AboutPage() {
       <h1 className="page-title editorial-heading" data-path="석상환 / Portfolio">About</h1>
       <section className="about-hero" aria-labelledby="about-name">
         <div className="about-hero-lead">
+          <p className="service-log-label">SERVICE LOG <span>2019–2026</span></p>
           <p className="eyebrow">프론트엔드 개발자 · 경력 8년</p>
           <p className="about-lead"><span>결제·구독처럼 매출이 걸린 화면을</span>{' '}<span>5년 넘게 설계·운영해 온</span>{' '}<span>8년차 개발자입니다.</span></p>
           <ProfileHeader />
@@ -31,7 +32,11 @@ export default function AboutPage() {
           </div>}
         </div>
       </section>
-      <section className="about-timeline" aria-label="프로젝트 타임라인">
+      <section className="about-timeline" aria-labelledby="timeline-title">
+        <div className="about-timeline-heading">
+          <p className="service-log-label">THE SERVICE <span>2019–2026</span></p>
+          <h2 id="timeline-title">프로젝트 타임라인</h2>
+        </div>
         <ol>{timeline.map(([period, title], index) => (
           <li key={period} aria-current={index === timeline.length - 1 ? 'step' : undefined}>
             <span className="timeline-year">{period}</span><span>{title}</span>
