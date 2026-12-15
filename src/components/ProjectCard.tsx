@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import type { ProjectPost } from '@/types';
 import { projectPresentation } from '@/lib/consts/project-presentation';
 
-export function ProjectCard({ project, onClick, index }: {
+export function ProjectCard({ project, onClick, index, layout = "featured" }: {
   project: ProjectPost;
   onClick: () => void;
   index: number;
+  layout?: "featured" | "list";
 }) {
   const [brokenCover, setBrokenCover] = useState<string | null>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -22,26 +23,46 @@ export function ProjectCard({ project, onClick, index }: {
     if (cover && imageRef.current?.complete && !imageRef.current.naturalWidth) setBrokenCover(cover);
   }, [cover]);
 
+  const title = <h2>{suffix ? <>{project.title.slice(0, suffix.index)}<span className="project-card-period">{suffix[0]}</span></> : project.title}</h2>;
+  const image = !noCover && (
+    <div className={framed ? "project-cover browser-cover" : "project-cover"}>
+      <img ref={imageRef} src={cover} alt="" loading={index > 2 ? 'lazy' : 'eager'}
+        onError={() => setBrokenCover(cover)} width={480} height={270} />
+    </div>
+  );
+  const description = <p className="project-description">{presentation?.summary || project.description}</p>;
+  const metric = presentation && <p className="project-metric">{presentation.metric}</p>;
+  const tagList = (
+    <div className="project-tags" aria-label="기술 스택">
+      {tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
+    </div>
+  );
+  const action = (
+    <button type="button" className={layout === 'list' ? "small-button project-work-action" : "small-button"}
+      aria-label={`${project.title} 상세 보기`} onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}>상세 보기 ↗</button>
+  );
+  const baseClass = noCover ? "project-card project-card-text" : "project-card";
+
+  if (layout === 'list') {
+    return (
+      <li className={`${baseClass} project-work-row`} onClick={onClick}>
+        <div className="project-work-copy">{title}{description}{metric}{tagList}</div>
+        {image}
+        {action}
+      </li>
+    );
+  }
+
   return (
-    <li className={noCover ? "project-card project-card-text" : "project-card"} onClick={onClick}>
-      <h2>{suffix ? <>{project.title.slice(0, suffix.index)}<span className="project-card-period">{suffix[0]}</span></> : project.title}</h2>
-      {!noCover && (
-        <div className={framed ? "project-cover browser-cover" : "project-cover"}>
-          <img ref={imageRef} src={cover} alt="" loading={index > 2 ? 'lazy' : 'eager'}
-            onError={() => setBrokenCover(cover)} width={480} height={270} />
-        </div>
-      )}
-      <p className="project-description">{presentation?.summary || project.description}</p>
-      {presentation && <p className="project-metric">{presentation.metric}</p>}
-      <div className="project-card-bottom">
-        <div className="project-tags" aria-label="기술 스택">
-          {tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
-        </div>
-        <button type="button" className="small-button" aria-label={`${project.title} 상세 보기`} onClick={(e) => {
-          e.stopPropagation();
-          onClick();
-        }}>상세 보기 ↗</button>
-      </div>
+    <li className={baseClass} onClick={onClick}>
+      {title}
+      {image}
+      {description}
+      {metric}
+      <div className="project-card-bottom">{tagList}{action}</div>
     </li>
   );
 }

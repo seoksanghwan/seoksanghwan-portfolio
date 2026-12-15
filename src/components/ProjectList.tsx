@@ -43,7 +43,7 @@ export function ProjectList({ posts }: { posts: ProjectPost[] }) {
   const others = visible.filter((project) => !project.featured);
   const renderGrid = (projects: ProjectPost[], offset: number, featuredGrid = false) => (
     <ul className={featuredGrid ? "project-grid project-grid-featured" : "project-grid project-grid-list"}>
-      {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={offset + index} onClick={() => setSelectedProject(project)} />)}
+      {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={offset + index} layout={featuredGrid ? "featured" : "list"} onClick={() => setSelectedProject(project)} />)}
     </ul>
   );
 

@@ -513,20 +513,6 @@
   color: var(--muted);
   font-size: .83em;
 }
-.project-grid-list {
-  display: block;
-  border-block-start: 1px solid var(--line);
-}
-.project-grid-list > .project-card {
-  display: grid;
-  align-items: start;
-  border: 0;
-  border-block-end: 1px solid var(--line);
-  background: transparent;
-  padding: clamp(14px, 2.2vw, 28px) 0;
-}
-.project-grid-list > .project-card h2 { min-block-size: 0; }
-.project-grid-list > .project-card > .project-card-bottom { padding-block-start: 0; }
 .project-card .browser-cover {
   aspect-ratio: auto;
   overflow: hidden;
@@ -584,11 +570,6 @@
 .career-accordion-number { color: var(--muted); font-family: ui-monospace, monospace; font-size: .72rem; }
 .career-accordion-title { color: var(--ink); font-weight: 700; }
 .career-accordion-content { padding-block-end: 16px; }
-@media (min-width: 760px) {
-  .project-grid-list > .project-card:not(.project-card-text) { grid-template-columns: minmax(0,1fr) 155px; column-gap: 24px; }
-  .project-grid-list > .project-card:not(.project-card-text) > :not(.project-cover) { grid-column: 1; }
-  .project-grid-list > .project-card > .project-cover { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
-}
 @media (min-width: 900px) {
   .about-featured .case-card > .case-period { grid-column: 1; }
   .about-featured .case-stat { grid-row: 1 / span 5; }
@@ -730,7 +711,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .project-card { cursor: pointer; }
-  .project-grid-list .project-card:hover { background: var(--canvas); }
   .about-featured .case-card:has(.small-button:hover) { border-color: var(--accent); }
   .site-links a:hover { color: var(--accent); text-underline-offset: .22em; }
   .career-summary-card:hover .career-summary-arrow { color: var(--accent); }
@@ -762,4 +742,56 @@
   .career-summary-arrow, .site-navigation a svg { transition: transform 160ms ease; }
   .career-summary-card:hover .career-summary-arrow { transform: translate(2px, -2px); }
   .site-navigation a:hover svg { transform: translateX(2px); }
+}
+
+/* Work-list actions use their own rail regardless of the presence of a thumbnail. */
+.project-grid-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.project-grid-list > .project-work-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(68px, 18vw, 110px);
+  grid-template-areas: "copy thumbnail" "action action";
+  align-items: start;
+  gap: 10px 14px;
+  padding: clamp(14px, 1.7vw, 21px);
+  border-radius: 11px;
+  background: var(--surface);
+}
+.project-grid-list > .project-work-row.project-card-text { grid-template-areas: "copy copy" "action action"; }
+.project-work-copy { grid-area: copy; min-inline-size: 0; display: grid; gap: 6px; }
+.project-work-copy h2 { min-block-size: 0; }
+.project-work-row > .project-cover { grid-area: thumbnail; align-self: start; }
+.project-work-action { grid-area: action; justify-self: end; min-block-size: 44px; }
+.project-work-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 16% -18%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%),
+              linear-gradient(145deg, color-mix(in srgb, var(--ink) 6%, transparent), transparent 62%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.project-work-row:focus-within::before { opacity: 1; }
+@media (min-width: 760px) {
+  .project-grid-list > .project-work-row {
+    grid-template-columns: minmax(0, 1fr) auto max-content;
+    grid-template-areas: "copy thumbnail action";
+    align-items: center;
+  }
+  .project-grid-list > .project-work-row.project-card-text {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "copy action";
+  }
+  .project-work-row > .project-cover { width: clamp(92px, 12vw, 146px); align-self: center; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-work-row:hover::before { opacity: 1; }
+  .project-work-row:hover .project-work-action { border-color: var(--accent); background: var(--selection); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-work-row::before { transition: opacity 190ms ease; }
 }
