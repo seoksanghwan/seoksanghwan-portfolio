@@ -835,23 +835,14 @@
   object-fit: contain;
 }
 
-/* On phones, real previews get their own row instead of narrowing the copy. */
+/* Keep the secondary project list text-only on phones. */
 @media (max-width: 599px) {
-  .project-grid-list > .project-work-row:not(.project-card-text) {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+  .project-grid-list > .project-work-row,
+  .project-grid-list > .project-work-row.project-card-text {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "action";
   }
-  .project-grid-list > .project-work-row:not(.project-card-text) > .project-work-copy { display: contents; }
-  .project-grid-list > .project-work-row:not(.project-card-text) > .project-cover {
-    align-self: stretch;
-    order: 1;
-    width: 100%;
+  .project-grid-list > .project-work-row > .project-cover {
+    display: none;
   }
-  .project-grid-list .project-work-row:not(.project-card-text) .project-cover img { object-fit: contain; }
-  .project-grid-list .project-work-row:not(.project-card-text) .project-cover-mailchimp { aspect-ratio: 5 / 2; }
-  .project-grid-list .project-work-row:not(.project-card-text) .project-cover:not(.browser-cover) { border-radius: 8px; }
-  .project-grid-list > .project-work-row:not(.project-card-text) .project-work-copy > :not(h2) { order: 2; }
-  .project-grid-list > .project-work-row:not(.project-card-text) > .project-work-action { order: 3; align-self: flex-end; }
 }
