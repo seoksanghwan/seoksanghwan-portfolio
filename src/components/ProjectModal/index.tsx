@@ -31,8 +31,9 @@ export function ProjectModal({ project, number, onClose }: { project: ProjectPos
   }, [project.id, attempt]);
 
   return (
-    <Modal onClose={onClose} labelId="project-modal-title" className="project-dialog editorial-drawer">
-      <CasePanelHeader number={number} period={[project.startDate, project.endDate].filter(Boolean).join(' – ')} onClose={onClose} />
+    <Modal onClose={onClose} labelId="project-modal-title" className="project-dialog editorial-drawer" animateExit>
+      {(requestClose) => <>
+      <CasePanelHeader number={number} period={[project.startDate, project.endDate].filter(Boolean).join(' – ')} onClose={requestClose} />
       <div className="project-dialog-content case-panel-content">
         <h2 id="project-modal-title">{project.title}</h2>
         {project.tags.length > 0 && <div className="project-tags">{project.tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}</div>}
@@ -51,9 +52,10 @@ export function ProjectModal({ project, number, onClose }: { project: ProjectPos
         {detail.status === 'error' && <div className="page-message"><p role="alert">상세 내용을 불러오지 못했습니다.</p><button className="small-button" type="button" onClick={() => { setDetail({ status: 'loading' }); setAttempt((value) => value + 1); }}>다시 시도</button></div>}
         {presentation && <div className="case-panel-metric"><p className="drawer-kicker">대표 성과</p><strong>{presentation.metric}</strong></div>}
         <footer className="case-panel-footer">
-          <button className="small-button" type="button" onClick={onClose}>닫기</button>
+          <button className="small-button" type="button" onClick={requestClose}>닫기</button>
         </footer>
       </div>
+      </>}
     </Modal>
   );
 }

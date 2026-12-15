@@ -56,8 +56,9 @@ export function FeaturedCases() {
         ))}
       </div>
       {selected && (
-        <Modal onClose={() => setSelected(null)} labelId="case-title" className="case-dialog editorial-drawer">
-          <CasePanelHeader number={cases.indexOf(selected) + 1} period={selected.period} onClose={() => setSelected(null)} />
+        <Modal onClose={() => setSelected(null)} labelId="case-title" className="case-dialog editorial-drawer" animateExit>
+          {(requestClose) => <>
+          <CasePanelHeader number={cases.indexOf(selected) + 1} period={selected.period} onClose={requestClose} />
           <div className="case-panel-content">
             <div className="case-panel-intro">
               <h2 id="case-title">{selected.title}</h2>
@@ -84,9 +85,10 @@ export function FeaturedCases() {
             {selected.extra && <p className="case-summary">{selected.extra}</p>}
             <footer className="case-panel-footer">
               <Link className="small-button" href="/projects">Projects ↗</Link>
-              <button type="button" className="small-button" onClick={() => setSelected(null)}>닫기</button>
+              <button type="button" className="small-button" onClick={requestClose}>닫기</button>
             </footer>
           </div>
+          </>}
         </Modal>
       )}
     </>

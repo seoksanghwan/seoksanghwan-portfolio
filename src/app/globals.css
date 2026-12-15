@@ -763,7 +763,7 @@
 .project-work-copy h2 { min-block-size: 0; }
 .project-work-row > .project-cover { grid-area: thumbnail; align-self: start; }
 .project-work-action { grid-area: action; justify-self: end; min-block-size: 44px; }
-.project-work-row::before {
+:is(.project-work-row, .project-grid-featured > .project-card, .about-featured .case-card, .career-summary-card)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -775,7 +775,7 @@
               linear-gradient(145deg, color-mix(in srgb, var(--ink) 6%, transparent), transparent 62%);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent);
 }
-.project-work-row:focus-within::before { opacity: 1; }
+:is(.project-work-row, .project-grid-featured > .project-card, .about-featured .case-card, .career-summary-card):focus-within::before { opacity: 1; }
 @media (min-width: 760px) {
   .project-grid-list > .project-work-row {
     grid-template-columns: minmax(0, 1fr) auto max-content;
@@ -789,15 +789,37 @@
   .project-work-row > .project-cover { width: clamp(92px, 12vw, 146px); align-self: center; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .project-work-row:hover::before { opacity: 1; }
+  :is(.project-work-row, .project-grid-featured > .project-card, .about-featured .case-card, .career-summary-card):hover::before { opacity: 1; }
   .project-work-row:hover .project-work-action { border-color: var(--accent); background: var(--selection); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-work-row::before { transition: opacity 190ms ease; }
+  :is(.project-work-row, .project-grid-featured > .project-card, .about-featured .case-card, .career-summary-card)::before { transition: opacity 190ms ease; }
 }
 
 /* One radius for outlined portfolio cards; leave table and timeline dividers flat. */
 .site-shell { --portfolio-card-radius: 11px; }
 .site-shell :is(.project-card, .about-featured .case-card, .about-profile-panel, .career-summary-card, .career-card) {
   border-radius: var(--portfolio-card-radius);
+}
+
+@keyframes case-drawer-exit {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes case-drawer-backdrop-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-dialog.editorial-drawer[data-closing="true"][open] {
+    animation: case-drawer-exit 220ms cubic-bezier(.4, 0, 1, 1) both;
+  }
+  .portfolio-dialog.editorial-drawer[data-closing="true"][open]::backdrop {
+    animation: case-drawer-backdrop-exit 220ms ease-out both;
+  }
+}
+
+:is(.project-grid-featured > .project-card, .about-featured .case-card, .career-summary-card) {
+  position: relative;
+  isolation: isolate;
 }

@@ -1,14 +1,18 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export function Modal({ children, onClose, labelId, className = '' }: {
-  children: ReactNode;
+export function Modal({ children, onClose, labelId, className = '', animateExit = false }: {
+  children: ReactNode | ((requestClose: () => void) => ReactNode);
   onClose: () => void;
   labelId: string;
   className?: string;
+  animateExit?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const isClosing = useRef(false);
+  const exitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [closing, setClosing] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -18,20 +22,46 @@ export function Modal({ children, onClose, labelId, className = '' }: {
     const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
+      if (exitTimer.current !== null) clearTimeout(exitTimer.current);
       dialog.close();
       document.body.style.overflow = before;
       if (focusBefore instanceof HTMLElement) focusBefore.focus();
     };
   }, []);
 
+  function finishClose() {
+    if (exitTimer.current !== null) {
+      clearTimeout(exitTimer.current);
+      exitTimer.current = null;
+    }
+    onClose();
+  }
+
+  function requestClose() {
+    if (isClosing.current) return;
+    isClosing.current = true;
+    if (!animateExit || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishClose();
+      return;
+    }
+    setClosing(true);
+    // Fallback if the browser cancels or does not dispatch animationend.
+    exitTimer.current = setTimeout(finishClose, 340);
+  }
+
   return (
     <dialog ref={dialogRef} aria-labelledby={labelId} className={`portfolio-dialog ${className}`}
-      onCancel={(event) => { event.preventDefault(); onClose(); }}
-      onClick={(event) => { if (event.target === event.currentTarget) {
+      data-closing={closing ? 'true' : undefined}
+      onAnimationEnd={(event) => {
+        if (closing && event.target === event.currentTarget && event.animationName === 'case-drawer-exit') finishClose();
+      }}
+      onCancel={(event) => { event.preventDefault(); requestClose(); }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
-      } }}>
-      {children}
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) requestClose();
+      }}>
+      {typeof children === 'function' ? children(requestClose) : children}
     </dialog>
   );
 }
