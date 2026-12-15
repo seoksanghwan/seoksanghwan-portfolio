@@ -1,1 +1,1 @@
-export const resumeDownloadPath = '/resume.pdf';
+export const resumePdfPath = '/resume.pdf';

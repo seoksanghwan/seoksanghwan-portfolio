@@ -1,0 +1,36 @@
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.copyButton {
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.address {
+  user-select: text;
+}
+
+.feedback {
+  position: absolute;
+}

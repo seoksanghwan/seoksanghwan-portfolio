@@ -12,7 +12,7 @@ export async function GET() {
       headers: {
         ...robots,
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="seoksanghwan-resume.pdf"; filename*=UTF-8''${filename}`,
+        'Content-Disposition': `inline; filename="seoksanghwan-resume.pdf"; filename*=UTF-8''${filename}`,
         'X-Content-Type-Options': 'nosniff',
       },
     });
