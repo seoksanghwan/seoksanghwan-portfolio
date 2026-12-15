@@ -13,7 +13,7 @@ const cards = [
   },
   {
     match: /(?:트라이얼|cta|trial).*a\s*\/\s*b|a\s*\/\s*b.*(?:트라이얼|cta|trial)/i,
-    summary: '트라이얼 전환율 12% → 18%. 신규 유료 고객 552명, 매출 $128K 증가.',
+    summary: '트라이얼 전환율 12% → 18%. 신규 유료 고객 552명, 집계 매출 $128K.',
     metric: '유료 전환율 3.8% → 6.5%',
     note: 'CTA 실험 비교 그래픽',
   },
@@ -25,8 +25,8 @@ const cards = [
   },
   {
     match: /(?:clover|인보이스|invoice).*(?:인보이스|이관|invoice)/i,
-    summary: '회원·라이선스·조직 관리 화면을 이관하고 매출 조회와 인보이스 출력을 개선.',
-    metric: '레거시 운영 기능 3종 이관',
+    summary: '회원·라이선스·조직·인보이스·매출 통계를 CLOVER로 이관.',
+    metric: '레거시 어드민 5개 영역 이관',
     note: '레거시 어드민 → CLOVER',
   },
   {
