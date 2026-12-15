@@ -97,8 +97,13 @@
 .career-copy ul { display: grid; gap: 6px; list-style: disc; padding-inline-start: 17px; }
 .career-copy li::marker { color: var(--accent); }
 .career-card { padding: 16px; }
-.education-card p + p { margin-top: 5px; }
-.education-card { color: var(--muted); font-size: 14px; }
+.education-card { margin: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.education-card li + li { margin-block-start: 8px; }
+.education-period { white-space: nowrap; }
+@media (max-width: 599px) {
+  .education-card li + li { margin-block-start: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--line); }
+  .education-period { display: block; margin-block-start: 2px; font-size: 12px; }
+}
 .project-grid { list-style:none; padding: 0; margin: 0; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
 .project-card { padding: 16px; display: flex; flex-direction: column; gap: 9px; }
 .project-card h2 { min-height: 2.7em; }
