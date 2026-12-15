@@ -464,3 +464,150 @@
   letter-spacing: -.045em;
   font-variant-numeric: tabular-nums;
 }
+
+/* Editorial structure only: existing text, cover files and CMS stay in place. */
+.editorial-heading::before,
+.editorial-section-heading::before,
+.editorial-section[data-section]::before,
+.drawer-kicker,
+.footer-meta > span,
+.site-sidebar .nav-caption {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+.editorial-heading::before { content: attr(data-path); margin-block-end: .85rem; }
+.editorial-section-heading::before,
+.editorial-section[data-section]::before { content: attr(data-section) " /"; margin-block-end: .55rem; }
+.career-index-heading { font-size: clamp(1.2rem, 2.1vw, 1.6rem); font-weight: 700; margin-block: 30px 24px; }
+.footer-meta > span, .drawer-kicker { margin-block-end: .3rem; }
+
+.site-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  border-inline-start: 2px solid transparent;
+}
+.site-navigation a[aria-current="page"] { border-inline-start-color: var(--accent); }
+.site-navigation a svg { flex: none; }
+.site-navigation a small { margin-inline-start: auto; color: var(--muted); font-size: .67rem; }
+.site-links a { padding-block: 4px; }
+@media (max-width: 1199px) {
+  .site-navigation a { justify-content: center; min-block-size: 36px; }
+  .site-navigation a small, .site-navigation .nav-caption { display: none; }
+}
+
+.editorial-filter {
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+  margin-block-end: 34px;
+}
+.filter-heading {
+  display: flex;
+  justify-content: space-between;
+  inline-size: 100%;
+  color: var(--muted);
+  font-size: .83em;
+}
+.project-grid-list {
+  display: block;
+  border-block-start: 1px solid var(--line);
+}
+.project-grid-list > .project-card {
+  display: grid;
+  align-items: start;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  background: transparent;
+  padding: clamp(14px, 2.2vw, 28px) 0;
+}
+.project-grid-list > .project-card h2 { min-block-size: 0; }
+.project-grid-list > .project-card > .project-card-bottom { padding-block-start: 0; }
+.project-card .browser-cover {
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: var(--photo);
+}
+.browser-cover::before {
+  content: "";
+  display: block;
+  background: radial-gradient(circle at 3px 50%, var(--muted) 0 1.5px, transparent 2px) 0 0 / 7px 100% repeat-x;
+  inline-size: 22px;
+  block-size: 19px;
+  justify-self: start;
+  margin-inline-start: 10px;
+}
+.project-card .browser-cover img { position: static; aspect-ratio: 16 / 9; }
+
+.about-featured .case-role-label {
+  display: inline-block;
+  font-family: ui-monospace, monospace;
+  font-size: .68rem;
+  color: var(--muted);
+  margin-inline-end: .65rem;
+}
+.about-featured .case-period { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .78rem; margin-block-start: 5px; }
+.about-full-intro > h2 { margin-block-end: 16px; }
+
+.portfolio-dialog.editorial-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(100%, 840px);
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border-block: 0;
+  border-inline-end: 0;
+}
+.portfolio-dialog.editorial-drawer > .section-heading { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+
+.career-accordion details { border-block-end: 1px solid var(--line); }
+.career-accordion summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 10px;
+  list-style: none;
+  cursor: pointer;
+  min-block-size: 44px;
+  padding-block: 13px;
+}
+.career-accordion summary::-webkit-details-marker { display: none; }
+.career-accordion summary::after { content: "+"; margin-inline-start: auto; color: var(--accent); }
+.career-accordion details[open] summary::after { content: "−"; }
+.career-accordion-number { color: var(--muted); font-family: ui-monospace, monospace; font-size: .72rem; }
+.career-accordion-title { color: var(--ink); font-weight: 700; }
+.career-accordion-content { padding-block-end: 16px; }
+@media (min-width: 760px) {
+  .project-grid-list > .project-card:not(.project-card-text) { grid-template-columns: minmax(0,1fr) 155px; column-gap: 24px; }
+  .project-grid-list > .project-card:not(.project-card-text) > :not(.project-cover) { grid-column: 1; }
+  .project-grid-list > .project-card > .project-cover { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+}
+@media (min-width: 900px) {
+  .about-featured .case-card > .case-period { grid-column: 1; }
+  .about-featured .case-stat { grid-row: 1 / span 5; }
+}
+@media print {
+  .career-accordion details::details-content { content-visibility: visible; display: block; height: auto; overflow: visible; }
+  .career-accordion summary::after { content: none !important; }
+}
+
+.current-scope { margin-block-start: 16px; padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.current-scope .case-role-label { color: var(--accent); font-size: .72rem; font-weight: 600; }
+.current-scope p { margin-block-start: 5px; color: var(--muted); }
+.about-timeline ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.about-timeline li { position: relative; min-inline-size: 0; border-block-start: 1px solid var(--line); padding: 14px 12px 6px 0; font-size: .85em; word-break: keep-all; overflow-wrap: anywhere; }
+.about-timeline li::before { content: ""; position: absolute; inset: -4px auto auto 0; block-size: 7px; inline-size: 7px; border: 1px solid var(--accent); background: var(--surface); }
+.about-timeline li[aria-current="step"]::before { background: var(--accent); }
+.timeline-year { display: block; color: var(--accent); font-size: 1.15em; font-weight: 650; }
+@media (max-width: 599px) {
+  .about-timeline ol { grid-template-columns: minmax(0,1fr); padding-inline-start: 3px; }
+  .about-timeline li { border-block-start: 0; border-inline-start: 1px solid var(--line); padding: 1px 0 12px 14px; }
+  .about-timeline li::before { inset: 6px auto auto -4px; }
+}

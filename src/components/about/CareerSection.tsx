@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
-import type { Components } from 'react-markdown';
 import { careerMarkdown, currentCareerStart, introMarkdown } from '@/lib/consts/career';
 import { getDuration } from '@/lib/getDuration';
 
@@ -37,26 +36,28 @@ export function AboutIntro({ part = 'all' }: { part?: IntroPart }) {
 }
 
 function CareerDetails({ markdown, withIndex }: { markdown: string; withIndex: boolean }) {
-  const headings = Array.from(markdown.matchAll(/^#### (.+)$/gm), ([, label], index) => ({
-    label,
-    id: `career-topic-${index + 1}`,
-  }));
-  const components: Components = {
-    h4: ({ children }) => {
-      const title = typeof children === 'string' ? children : '';
-      const id = withIndex ? headings.find(({ label }) => label === title)?.id : undefined;
-      const date = title.match(/( · \d{4}\.\d{2} (?:–|~) (?:\d{4}\.\d{2}|현재))$/);
-      return <h3 id={id}>{date ? <>{title.slice(0, date.index)}<span className="career-topic-period">{date[0]}</span></> : children}</h3>;
-    },
-  };
+  if (!withIndex) return <div className="career-copy"><ReactMarkdown skipHtml>{markdown}</ReactMarkdown></div>;
+  const headings = Array.from(markdown.matchAll(/^#### (.+)$/gm));
+  if (!headings.length) return <div className="career-copy"><ReactMarkdown skipHtml>{markdown}</ReactMarkdown></div>;
+  const preface = markdown.slice(0, headings[0].index).trim();
   return (
-    <div className="career-copy">
-      {withIndex && headings.length > 0 && (
-        <nav className="career-topic-index" aria-label="클로버추얼패션 경력 목차">
-          <ul>{headings.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label.split(/ · \d{4}\.\d{2}/)[0]}</a></li>)}</ul>
-        </nav>
-      )}
-      <ReactMarkdown skipHtml components={components}>{markdown}</ReactMarkdown>
+    <div className="career-copy career-accordion">
+      {preface && <ReactMarkdown skipHtml>{preface}</ReactMarkdown>}
+      {headings.map((match, i) => {
+        const label = match[1];
+        const date = label.match(/( · \d{4}\.\d{2} (?:–|~) (?:\d{4}\.\d{2}|현재))$/);
+        const content = markdown.slice(match.index + match[0].length, headings[i + 1]?.index).trim();
+        return (
+          <details key={label} open={i === 0}>
+            <summary>
+              <span className="career-accordion-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span className="career-accordion-title">{date ? label.slice(0, date.index) : label}</span>
+              {date && <span className="career-topic-period">{date[0]}</span>}
+            </summary>
+            <div className="career-accordion-content"><ReactMarkdown skipHtml>{content}</ReactMarkdown></div>
+          </details>
+        );
+      })}
     </div>
   );
 }

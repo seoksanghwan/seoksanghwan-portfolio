@@ -30,9 +30,9 @@ export function ProjectModal({ project, onClose }: { project: ProjectPost; onClo
   }, [project.id, attempt]);
 
   return (
-    <Modal onClose={onClose} labelId="project-modal-title" className="project-dialog">
+    <Modal onClose={onClose} labelId="project-modal-title" className="project-dialog editorial-drawer">
       <div className="project-dialog-toolbar">
-        <p className="project-date">{[project.startDate, project.endDate].filter(Boolean).join(' – ') || 'Projects'}</p>
+        <p className="project-date"><span className="drawer-kicker">CASE STUDY</span>{[project.startDate, project.endDate].filter(Boolean).join(' – ') || 'Projects'}</p>
         <button className="small-button" type="button" onClick={onClose}>닫기</button>
       </div>
       <div className="project-dialog-content">

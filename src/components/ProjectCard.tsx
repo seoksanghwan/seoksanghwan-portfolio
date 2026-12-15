@@ -13,6 +13,7 @@ export function ProjectCard({ project, onClick, index }: {
   const imageRef = useRef<HTMLImageElement>(null);
   const presentation = projectPresentation(project.title);
   const cover = project.coverImage;
+  const framed = /전면 리뉴얼|CLOVER/i.test(project.title);
   const noCover = !cover || brokenCover === cover;
   const suffix = project.title.match(/\s+(\(\d{4}(?:\.\d{2})?(?:\s*[~–—-]\s*(?:\d{4}(?:\.\d{2})?|현재))?\))$/);
   const tags = project.tags.slice(0, 2);
@@ -25,7 +26,7 @@ export function ProjectCard({ project, onClick, index }: {
     <li className={noCover ? "project-card project-card-text" : "project-card"} onClick={onClick}>
       <h2>{suffix ? <>{project.title.slice(0, suffix.index)}<span className="project-card-period">{suffix[0]}</span></> : project.title}</h2>
       {!noCover && (
-        <div className="project-cover">
+        <div className={framed ? "project-cover browser-cover" : "project-cover"}>
           <img ref={imageRef} src={cover} alt="" loading={index > 2 ? 'lazy' : 'eager'}
             onError={() => setBrokenCover(cover)} width={480} height={270} />
         </div>

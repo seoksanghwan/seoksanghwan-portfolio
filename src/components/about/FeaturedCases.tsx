@@ -43,7 +43,8 @@ export function FeaturedCases() {
         {cases.map((item) => (
           <article className="case-card" key={item.title}>
             <h3>{item.title}</h3>
-            <p className="case-role">{item.role}</p>
+            <p className="case-period">{item.period}</p>
+            <p className="case-role"><span className="case-role-label">MY ROLE</span>{item.role}</p>
             <p className="case-summary">{item.summary}</p>
             <div className="case-stat">
               <strong>{item.metric}</strong>
@@ -54,7 +55,7 @@ export function FeaturedCases() {
         ))}
       </div>
       {selected && (
-        <Modal onClose={() => setSelected(null)} labelId="case-title" className="case-dialog">
+        <Modal onClose={() => setSelected(null)} labelId="case-title" className="case-dialog editorial-drawer">
           <div className="section-heading">
             <p className="case-summary">대표 사례 · {selected.period}</p>
             <button type="button" className="small-button" onClick={() => setSelected(null)}>닫기</button>
