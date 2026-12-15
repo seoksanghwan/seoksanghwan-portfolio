@@ -181,7 +181,7 @@
   .career-entry h2 span, .career-period { font-size: 12px; }
   .career-summary { font-size: 13px; }
   .career-copy { font-size: 13px; }
-  .site-sidebar { padding: 10px 16px 8px; }
+  .site-sidebar { padding: 10px 16px 0; }
   .site-navigation a { font-size: 13px; }
   .site-profile span { display: block; }
 
@@ -698,7 +698,7 @@
 .career-summary-card .project-tags { margin-block-start: 12px; padding: 0; list-style: none; }
 .career-summary-arrow { align-self: center; color: var(--accent); font-size: 1.2em; }
 @media (max-width: 599px) {
-  .site-sidebar .site-navigation { width: calc(100% + 32px); margin-inline: -16px; column-gap: 0; }
+  .site-sidebar .site-navigation { width: calc(100% + 32px); margin: 16px -16px 0; column-gap: 0; }
   .site-sidebar .site-navigation a { width: 100%; min-block-size: 44px; padding-inline: 6px; }
   .career-summary-card { align-items: start; gap: 10px; }
   .career-summary-card h3 span { display: block; }
@@ -833,4 +833,16 @@
   width: 84%;
   height: 82%;
   object-fit: contain;
+}
+
+/* Keep the secondary project list text-only on phones. */
+@media (max-width: 599px) {
+  .project-grid-list > .project-work-row,
+  .project-grid-list > .project-work-row.project-card-text {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "action";
+  }
+  .project-grid-list > .project-work-row > .project-cover {
+    display: none;
+  }
 }
