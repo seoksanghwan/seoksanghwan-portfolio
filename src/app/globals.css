@@ -181,7 +181,7 @@
   .career-entry h2 span, .career-period { font-size: 12px; }
   .career-summary { font-size: 13px; }
   .career-copy { font-size: 13px; }
-  .site-sidebar { padding: 10px 16px 8px; }
+  .site-sidebar { padding: 10px 16px 0; }
   .site-navigation a { font-size: 13px; }
   .site-profile span { display: block; }
 
@@ -698,7 +698,7 @@
 .career-summary-card .project-tags { margin-block-start: 12px; padding: 0; list-style: none; }
 .career-summary-arrow { align-self: center; color: var(--accent); font-size: 1.2em; }
 @media (max-width: 599px) {
-  .site-sidebar .site-navigation { width: calc(100% + 32px); margin-inline: -16px; column-gap: 0; }
+  .site-sidebar .site-navigation { width: calc(100% + 32px); margin: 16px -16px 0; column-gap: 0; }
   .site-sidebar .site-navigation a { width: 100%; min-block-size: 44px; padding-inline: 6px; }
   .career-summary-card { align-items: start; gap: 10px; }
   .career-summary-card h3 span { display: block; }
@@ -833,4 +833,25 @@
   width: 84%;
   height: 82%;
   object-fit: contain;
+}
+
+/* On phones, real previews get their own row instead of narrowing the copy. */
+@media (max-width: 599px) {
+  .project-grid-list > .project-work-row:not(.project-card-text) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .project-grid-list > .project-work-row:not(.project-card-text) > .project-work-copy { display: contents; }
+  .project-grid-list > .project-work-row:not(.project-card-text) > .project-cover {
+    align-self: stretch;
+    order: 1;
+    width: 100%;
+  }
+  .project-grid-list .project-work-row:not(.project-card-text) .project-cover img { object-fit: contain; }
+  .project-grid-list .project-work-row:not(.project-card-text) .project-cover-mailchimp { aspect-ratio: 5 / 2; }
+  .project-grid-list .project-work-row:not(.project-card-text) .project-cover:not(.browser-cover) { border-radius: 8px; }
+  .project-grid-list > .project-work-row:not(.project-card-text) .project-work-copy > :not(h2) { order: 2; }
+  .project-grid-list > .project-work-row:not(.project-card-text) > .project-work-action { order: 3; align-self: flex-end; }
 }
