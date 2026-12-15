@@ -33,8 +33,8 @@ export function ProjectList({ posts }: { posts: ProjectPost[] }) {
 
   const featured = visible.filter((project) => project.featured);
   const others = visible.filter((project) => !project.featured);
-  const renderGrid = (projects: ProjectPost[], offset: number) => (
-    <ul className="project-grid">
+  const renderGrid = (projects: ProjectPost[], offset: number, featuredGrid = false) => (
+    <ul className={featuredGrid ? "project-grid project-grid-featured" : "project-grid"}>
       {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={offset + index} onClick={() => setSelectedProject(project)} />)}
     </ul>
   );
@@ -51,7 +51,7 @@ export function ProjectList({ posts }: { posts: ProjectPost[] }) {
           </div>}
         </div>
       )}
-      {featured.length > 0 && renderGrid(featured, 0)}
+      {featured.length > 0 && renderGrid(featured, 0, true)}
       {visible.length === 0 && <p className="page-message">표시할 프로젝트가 없습니다.</p>}
       {others.length > 0 && <><h2 className="project-subtitle">그 외 작업</h2>{renderGrid(others, featured.length)}</>}
       {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
