@@ -723,3 +723,43 @@
   .career-summary-card h3 span { display: block; }
   .career-summary-card .project-tag { padding-inline: 6px; }
 }
+
+/* Keyboard feedback is independent of pointer hover and motion preferences. */
+:is(.project-card, .about-featured .case-card):focus-within { border-color: var(--accent); }
+.case-panel-close:focus-visible { outline-offset: -3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card { cursor: pointer; }
+  .project-grid-list .project-card:hover { background: var(--canvas); }
+  .about-featured .case-card:has(.small-button:hover) { border-color: var(--accent); }
+  .site-links a:hover { color: var(--accent); text-underline-offset: .22em; }
+  .career-summary-card:hover .career-summary-arrow { color: var(--accent); }
+  .career-accordion summary:hover { background: var(--canvas); }
+  .small-button:hover { border-color: var(--accent); }
+}
+
+@keyframes case-drawer-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes case-drawer-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-dialog.editorial-drawer[open] {
+    animation: case-drawer-enter 260ms cubic-bezier(.2, .7, .25, 1) backwards;
+  }
+  .portfolio-dialog.editorial-drawer[open]::backdrop {
+    animation: case-drawer-backdrop-enter 200ms ease-out backwards;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.project-card, .career-summary-card, .small-button) {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+  .project-grid:not(.project-grid-list) .project-card:hover { transform: translateY(-2px); }
+  .career-summary-arrow, .site-navigation a svg { transition: transform 160ms ease; }
+  .career-summary-card:hover .career-summary-arrow { transform: translate(2px, -2px); }
+  .site-navigation a:hover svg { transform: translateX(2px); }
+}
