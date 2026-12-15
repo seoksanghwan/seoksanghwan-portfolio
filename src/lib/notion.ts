@@ -47,7 +47,18 @@ const NOTION_FILE_ORIGINS = new Set([
 ]);
 
 export async function getResumePdf(): Promise<ArrayBuffer> {
-  const block = await notion.blocks.retrieve({ block_id: portfolioPreview ? PREVIEW_RESUME_FILE_BLOCK_ID : RESUME_FILE_BLOCK_ID });
+  if (portfolioPreview) {
+    try {
+      return await readResumePdfBlock(PREVIEW_RESUME_FILE_BLOCK_ID);
+    } catch (error) {
+      console.warn('Preview résumé unavailable; using published file', { code: (error as { code?: string }).code });
+    }
+  }
+  return readResumePdfBlock(RESUME_FILE_BLOCK_ID);
+}
+
+async function readResumePdfBlock(blockId: string): Promise<ArrayBuffer> {
+  const block = await notion.blocks.retrieve({ block_id: blockId });
   if (!('type' in block)) throw new Error('Resume block unavailable');
   const asset = block.type === 'file' ? block.file : block.type === 'pdf' ? block.pdf : null;
   if (asset?.type !== 'file') throw new Error('Resume file unavailable');
