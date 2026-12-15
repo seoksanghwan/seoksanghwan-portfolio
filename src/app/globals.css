@@ -201,3 +201,35 @@
   .project-dialog .portfolio-markdown { font-size: 14px; }
   .project-dialog .portfolio-markdown :is(h1,h2,h3) { font-size: 17px; }
 }
+
+.resume-download { border-color: var(--accent); }
+.resume-download svg { flex: none; }
+
+/* Scale reading text on larger displays without changing mobile layout. */
+@media (min-width: 600px) {
+  :root {
+    --reading-size: clamp(1rem, calc(.85rem + .31vw), 1.25rem);
+    --reading-meta: clamp(.8125rem, calc(.72rem + .18vw), .9375rem);
+  }
+  @layer base {
+    body { font-size: calc(var(--reading-size) - 1px); }
+  }
+  .page-title, .page-section > .profile-name { font-size: calc(2.2 * var(--reading-size) - 1px); }
+  .about-lead { font-size: calc(2 * var(--reading-size) - 1px); }
+  .section-heading h2, .page-section > h2, .project-subtitle, .career-entry h2 { font-size: calc(1.35 * var(--reading-size) - 1px); }
+  .case-card h3, .project-card h2, .highlight-card h3, .career-copy h3 { font-size: calc(1.12 * var(--reading-size) - 1px); }
+  .about-copy, .career-summary, .career-copy, .case-summary, .highlight-card p,
+  .project-description, .education-card, .skill-table > div, .project-dialog-lead,
+  .project-dialog .markdown-body.portfolio-markdown { font-size: calc(var(--reading-size) - 1px); }
+  .career-summary, .career-copy { max-inline-size: 52rem; }
+  .page-caption, .eyebrow, .case-role, .career-entry h2 span { font-size: calc(.9 * var(--reading-size) - 1px); }
+  .project-metric { font-size: calc(.95 * var(--reading-size) - 1px); }
+  .case-stat, .case-stat small,
+  .case-result small, .small-button, .portfolio-footer, .career-period, .project-cover span,
+  .project-tag, .project-dialog-toolbar .project-date, .project-dialog-result span,
+  .project-dialog .portfolio-markdown figcaption { font-size: calc(var(--reading-meta) - 1px); }
+  .portfolio-dialog h2, .project-dialog-content > h2 { font-size: calc(1.65 * var(--reading-size) - 1px); }
+  .project-dialog-result strong, .case-result { font-size: calc(1.1 * var(--reading-size) - 1px); }
+  .project-dialog .portfolio-markdown :is(h1,h2,h3) { font-size: calc(1.25 * var(--reading-size) - 1px); }
+  .project-dialog .portfolio-markdown :is(h4,h5,h6) { font-size: calc(1.05 * var(--reading-size) - 1px); }
+}
