@@ -14,9 +14,17 @@ export default function CareerPage() {
       </section>
       <section className="page-section" aria-labelledby="education">
         <h2 id="education" className="editorial-section-heading" data-section="02">학력 및 교육</h2>
-        <div className="career-card education-card">
-          {educationAndEtc.map((item) => <p key={item}>{item}</p>)}
-        </div>
+        <ul className="career-card education-card" role="list">
+          {educationAndEtc.flatMap((item) => item.split(' · ')).map((item) => {
+            const match = /^(.*) (\([^()]+\))$/.exec(item);
+            return (
+              <li key={item}>
+                <span>{match ? match[1] : item}</span>
+                {match && <span className="education-period"> {match[2]}</span>}
+              </li>
+            );
+          })}
+        </ul>
       </section>
       <footer className="portfolio-footer about-footer">
         <div className="footer-meta"><span>LET’S CONNECT</span><p>석상환 · 프론트엔드 개발자</p></div>
