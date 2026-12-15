@@ -23,7 +23,9 @@ export function ProjectCard({ project, onClick, index, layout = "featured" }: {
     if (cover && imageRef.current?.complete && !imageRef.current.naturalWidth) setBrokenCover(cover);
   }, [cover]);
 
-  const title = <h2>{suffix ? <>{project.title.slice(0, suffix.index)}<span className="project-card-period">{suffix[0]}</span></> : project.title}</h2>;
+  const cloverPeriod = !suffix && project.title === '사내 어드민 개발 · CLOVER 이관' && project.startDate
+    ? `${project.startDate.slice(0, 7).replace('-', '.')} – ${project.endDate ? project.endDate.slice(0, 7).replace('-', '.') : '현재'}` : null;
+  const title = <h2>{suffix ? <>{project.title.slice(0, suffix.index)}<span className="project-card-period">{suffix[0]}</span></> : <>{project.title}{cloverPeriod && <span className="project-card-period">{cloverPeriod}</span>}</>}</h2>;
   const image = !noCover && (
     <div className={framed ? "project-cover browser-cover" : "project-cover"}>
       <img ref={imageRef} src={cover} alt="" loading={index > 2 ? 'lazy' : 'eager'}
