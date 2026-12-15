@@ -16,7 +16,7 @@ function ContactIcon({ icon }: { icon: typeof faGithub }) {
   );
 }
 
-export function ProfileHeader() {
+export function ProfileHeader({ compact = false }: { compact?: boolean }) {
   const [feedback, setFeedback] = useState<'copied' | 'failed' | null>(null);
   const dismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -46,6 +46,7 @@ export function ProfileHeader() {
         <ContactIcon icon={faFilePdf} />
         이력서 (PDF)
       </a>
+      {!compact && <>
       <a className="small-button" href={contact.github} target="_blank" rel="noreferrer">
         <ContactIcon icon={faGithub} />
         GitHub
@@ -54,6 +55,7 @@ export function ProfileHeader() {
         <ContactIcon icon={faLinkedin} />
         LinkedIn
       </a>
+      </>}
       <button className={`small-button ${styles.copyButton}`} type="button" onClick={copyEmail}>
         <ContactIcon icon={faCopy} />
         이메일 복사

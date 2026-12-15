@@ -25,7 +25,7 @@ const cards = [
   },
   {
     match: /(?:clover|인보이스|invoice).*(?:인보이스|이관|invoice)/i,
-    summary: '회원·라이선스·조직·인보이스·매출 통계를 CLOVER로 이관.',
+    summary: '기존 어드민 운영 기능을 개발하고, 회원·라이선스·조직·인보이스·매출 통계를 새 어드민 CLOVER로 이관.',
     metric: '레거시 어드민 5개 영역 이관',
     note: '레거시 어드민 → CLOVER',
   },

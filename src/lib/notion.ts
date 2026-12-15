@@ -23,9 +23,10 @@ const notion = new Client({
 const n2m = new NotionToMarkdown({ notionClient: notion });
 
 // Keep the PDF in the CMS, not in public Git history.
-const RESUME_FILE_BLOCK_ID = '437760e0-712e-814b-bc4d-f8e10e44185e';
+const RESUME_FILE_BLOCK_ID = '437760e0-712e-817f-9f0d-faa32657a5af';
 const RESUME_FILE_BLOCK_IDS = new Set([
   RESUME_FILE_BLOCK_ID,
+  '437760e0-712e-814b-bc4d-f8e10e44185e',
   '437760e0-712e-8194-a8f8-ed0083b0ce47', // Previous PDF remains hidden from project details.
 ]);
 const NOTION_FILE_ORIGINS = new Set([
