@@ -22,6 +22,39 @@ const notion = new Client({
 
 const n2m = new NotionToMarkdown({ notionClient: notion });
 
+// Keep the PDF in the CMS, not in public Git history.
+const RESUME_FILE_BLOCK_ID = '437760e0-712e-8194-a8f8-ed0083b0ce47';
+const NOTION_FILE_ORIGINS = new Set([
+  'https://prod-files-secure.s3.us-west-2.amazonaws.com',
+  'https://s3.us-west-2.amazonaws.com',
+  'https://file.notion.so',
+]);
+
+export async function getResumePdf(): Promise<ArrayBuffer> {
+  const block = await notion.blocks.retrieve({ block_id: RESUME_FILE_BLOCK_ID });
+  if (!('type' in block)) throw new Error('Resume block unavailable');
+  const asset = block.type === 'file' ? block.file : block.type === 'pdf' ? block.pdf : null;
+  if (asset?.type !== 'file') throw new Error('Resume file unavailable');
+
+  const url = new URL(asset.file.url);
+  if (!NOTION_FILE_ORIGINS.has(url.origin) || url.username || url.password) {
+    throw new Error('Unexpected resume file origin');
+  }
+
+  const response = await fetch(url, {
+    cache: 'no-store',
+    redirect: 'error',
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!response.ok) throw new Error('Unable to retrieve resume');
+  const bytes = await response.arrayBuffer();
+  if (bytes.byteLength > 2_000_000 || new TextDecoder().decode(bytes.slice(0, 5)) !== '%PDF-') {
+    throw new Error('Invalid resume PDF');
+  }
+  return bytes;
+}
+
+
 function mapNotionPageToPost(page: any): ProjectPost {
   const { properties, cover, id, url: notionUrl } = page;
   return {
@@ -89,7 +122,7 @@ export const getProjectMarkdown = async (pageId: string): Promise<string> => {
   try {
     if (!pageId) return '';
     const mdblocks = await n2m.pageToMarkdown(pageId);
-    const mdString = n2m.toMarkdownString(mdblocks);
+    const mdString = n2m.toMarkdownString(mdblocks.filter((block) => block.blockId !== RESUME_FILE_BLOCK_ID));
     return mdString.parent || '';
   } catch (error) {
     console.error('Notion project detail failed', { status: (error as { status?: number }).status });
