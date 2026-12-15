@@ -22,9 +22,21 @@ const notion = new Client({
 
 const n2m = new NotionToMarkdown({ notionClient: notion });
 
+// Stage the approved wording only in the protected preview; Notion content remains the source.
+const portfolioPreview = process.env.VERCEL_ENV === 'preview';
+const cloverProjectId = '436760e0-712e-81da-82e3-f60c15e8d968';
+const cloverPreviewTitle = '사내 어드민 개발 · CLOVER 이관';
+const cloverPreviewSummary = '기존 어드민 운영 기능을 개발하고, 회원·라이선스·조직·인보이스·매출 통계를 새 어드민 CLOVER로 이관.';
+const cloverPreviewTimeline = [
+  '- 2024.09~ 기존 Vue 3 어드민에서 어뷰징 케이스 관리 등 운영 기능 개발',
+  '- 2026.11~ 새 어드민 CLOVER로 레거시 기능을 이관하고 신규 어드민 API로 전환',
+].join('\n');
+
 // Keep the PDF in the CMS, not in public Git history.
 const RESUME_FILE_BLOCK_ID = '437760e0-712e-814b-bc4d-f8e10e44185e';
+const PREVIEW_RESUME_FILE_BLOCK_ID = '437760e0-712e-81ad-b711-eb0cd96f9804';
 const RESUME_FILE_BLOCK_IDS = new Set([
+  PREVIEW_RESUME_FILE_BLOCK_ID,
   RESUME_FILE_BLOCK_ID,
   '437760e0-712e-8194-a8f8-ed0083b0ce47', // Previous PDF remains hidden from project details.
 ]);
@@ -35,7 +47,7 @@ const NOTION_FILE_ORIGINS = new Set([
 ]);
 
 export async function getResumePdf(): Promise<ArrayBuffer> {
-  const block = await notion.blocks.retrieve({ block_id: RESUME_FILE_BLOCK_ID });
+  const block = await notion.blocks.retrieve({ block_id: portfolioPreview ? PREVIEW_RESUME_FILE_BLOCK_ID : RESUME_FILE_BLOCK_ID });
   if (!('type' in block)) throw new Error('Resume block unavailable');
   const asset = block.type === 'file' ? block.file : block.type === 'pdf' ? block.pdf : null;
   if (asset?.type !== 'file') throw new Error('Resume file unavailable');
@@ -61,10 +73,11 @@ export async function getResumePdf(): Promise<ArrayBuffer> {
 
 function mapNotionPageToPost(page: any): ProjectPost {
   const { properties, cover, id, url: notionUrl } = page;
+  const previewClover = portfolioPreview && id === cloverProjectId;
   return {
     id,
-    title: properties.Name?.title?.map((part: { plain_text: string }) => part.plain_text).join('') || '제목 없음',
-    description: properties.Description?.rich_text?.map((part: { plain_text: string }) => part.plain_text).join('') || '',
+    title: previewClover ? cloverPreviewTitle : properties.Name?.title?.map((part: { plain_text: string }) => part.plain_text).join('') || '제목 없음',
+    description: previewClover ? cloverPreviewSummary : properties.Description?.rich_text?.map((part: { plain_text: string }) => part.plain_text).join('') || '',
     // cover.file은 1시간 후 만료되는 서명된 S3 URL이라 직접 노출하지 않고
     // /api/cover-image 프록시를 거쳐 매 요청마다 최신 URL로 다시 확인한다.
     // cover.external은 만료되지 않으므로 그대로 사용한다.
@@ -127,7 +140,11 @@ export const getProjectMarkdown = async (pageId: string): Promise<string> => {
     if (!pageId) return '';
     const mdblocks = await n2m.pageToMarkdown(pageId);
     const mdString = n2m.toMarkdownString(mdblocks.filter((block) => !RESUME_FILE_BLOCK_IDS.has(block.blockId)));
-    return mdString.parent || '';
+    const markdown = mdString.parent || '';
+    if (portfolioPreview && pageId === cloverProjectId && /^## 요약[ \t]*$/m.test(markdown)) {
+      return markdown.replace(/^## 요약[ \t]*$/m, (heading) => `${cloverPreviewTimeline}\n\n${heading}`);
+    }
+    return markdown;
   } catch (error) {
     console.error('Notion project detail failed', { status: (error as { status?: number }).status });
     throw error;

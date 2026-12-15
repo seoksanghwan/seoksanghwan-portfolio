@@ -85,6 +85,7 @@ export default function AboutPage() {
               <li className="project-tag">글로벌 웹사이트</li>
               <li className="project-tag">결제·구독</li>
               <li className="project-tag">사내 어드민</li>
+              <li className="project-tag">통합 로그인</li>
             </ul>
           </div>
           <span className="career-summary-arrow" aria-hidden="true">↗</span>
