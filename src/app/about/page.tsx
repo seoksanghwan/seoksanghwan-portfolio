@@ -10,12 +10,12 @@ export default function AboutPage() {
       <section className="about-hero" aria-labelledby="about-name">
         <div className="about-hero-lead">
           <p className="eyebrow">프론트엔드 개발자 · 경력 8년</p>
-          <p className="about-lead">결제·구독처럼 매출이 걸린 화면을<br className="hidden max-[599px]:inline" /> 5년 넘게<br className="desktop-break" /> 설계·운영해 온<br className="hidden max-[599px]:inline" /> <span className="whitespace-nowrap">8년차 개발자입니다.</span></p>
+          <p className="about-lead"><span>결제·구독처럼 매출이 걸린 화면을</span>{' '}<span>5년 넘게 설계·운영해 온</span>{' '}<span>8년차 개발자입니다.</span></p>
           <ProfileHeader />
         </div>
         <div className="about-profile-panel">
           <h2 className="profile-name" id="about-name">석상환</h2>
-          <AboutIntro />
+          <AboutIntro part="lead" />
         </div>
       </section>
       <section className="page-section about-featured">
@@ -25,9 +25,17 @@ export default function AboutPage() {
         <h2 id="highlights">핵심 성과</h2>
         <div className="highlight-grid">
           {highlights.map(({ metric, description }) => (
-            <article className="highlight-card" key={metric}><h3>{metric}</h3><p>{description}</p></article>
+            <article className="highlight-card" key={metric}>
+              <h3>{metric.split(/(\+?\d+(?:\.\d+)?%(?: → \d+(?:\.\d+)?%)?|\d+건)/).map((part, index) =>
+                index % 2 ? <span className="highlight-number" key={index}>{part}</span> : part
+              )}</h3>
+              <p>{description}</p>
+            </article>
           ))}
         </div>
+      </section>
+      <section className="page-section about-full-intro" aria-label="소개 전문">
+        <AboutIntro part="body" />
       </section>
       <section className="page-section" aria-labelledby="skills">
         <h2 id="skills">기술 스택</h2>
@@ -37,7 +45,10 @@ export default function AboutPage() {
           ))}
         </dl>
       </section>
-      <footer className="portfolio-footer">석상환 · 프론트엔드 개발자</footer>
+      <footer className="portfolio-footer about-footer">
+        <p>석상환 · 프론트엔드 개발자</p>
+        <ProfileHeader compact />
+      </footer>
     </div>
   );
 }

@@ -19,18 +19,47 @@ function Mark({ brand }: { brand: Brand }) {
   const { image, width, height } = brands[brand];
   return (
     <div className="company-mark-tile">
-      <Image className="company-mark" src={`/images/portfolio/${image}`} alt="" width={width} height={height} />
+      <Image className="company-mark" loading="eager" unoptimized src={`/images/portfolio/${image}`} alt="" width={width} height={height} />
     </div>
   );
 }
 
-export const AboutIntro = () => (
-  <div className="about-copy">
-    <ReactMarkdown skipHtml>{introMarkdown.replace(/^\*\*결제·구독처럼[^\n]+\*\*\n\n/m, '')}</ReactMarkdown>
-  </div>
-);
+type IntroPart = 'lead' | 'body' | 'all';
 
-const careerComponents: Components = { h4: ({ children }) => <h3>{children}</h3> };
+export function AboutIntro({ part = 'all' }: { part?: IntroPart }) {
+  const blocks = introMarkdown.replace(/^\*\*결제·구독처럼[^\n]+\*\*\n\n/m, '').split('\n\n');
+  const greetAt = blocks.findIndex((block) => block.startsWith('안녕하세요,'));
+  const greeting = greetAt < 0 ? [] : [blocks[greetAt]];
+  const lead = [...greeting, ...blocks.slice(0, Math.max(0, greetAt))];
+  const body = blocks.slice(greetAt + 1);
+  const markdown = (part === 'lead' ? lead : part === 'body' ? body : [...lead, ...body]).join('\n\n');
+  return <div className="about-copy"><ReactMarkdown skipHtml>{markdown}</ReactMarkdown></div>;
+}
+
+function CareerDetails({ markdown, withIndex }: { markdown: string; withIndex: boolean }) {
+  const headings = Array.from(markdown.matchAll(/^#### (.+)$/gm), ([, label], index) => ({
+    label,
+    id: `career-topic-${index + 1}`,
+  }));
+  const components: Components = {
+    h4: ({ children }) => {
+      const title = typeof children === 'string' ? children : '';
+      const id = withIndex ? headings.find(({ label }) => label === title)?.id : undefined;
+      const date = title.match(/( · \d{4}\.\d{2} (?:–|~) (?:\d{4}\.\d{2}|현재))$/);
+      return <h3 id={id}>{date ? <>{title.slice(0, date.index)}<span className="career-topic-period">{date[0]}</span></> : children}</h3>;
+    },
+  };
+  return (
+    <div className="career-copy">
+      {withIndex && headings.length > 0 && (
+        <nav className="career-topic-index" aria-label="클로버추얼패션 경력 목차">
+          <ul>{headings.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label.split(/ · \d{4}\.\d{2}/)[0]}</a></li>)}</ul>
+        </nav>
+      )}
+      <ReactMarkdown skipHtml components={components}>{markdown}</ReactMarkdown>
+    </div>
+  );
+}
 
 function getEmployments(): Employment[] {
   const tenure = getDuration(currentCareerStart, null, true);
@@ -63,9 +92,7 @@ export function CareerSection() {
             {item.period && <p className="career-period">{item.period}</p>}
             <h2>{item.name}{item.role && <span>{item.role}</span>}</h2>
             <p className="career-summary">{item.summary}</p>
-            {item.details && <div className="career-copy">
-              <ReactMarkdown skipHtml components={careerComponents}>{item.details}</ReactMarkdown>
-            </div>}
+            {item.details && <CareerDetails markdown={item.details} withIndex={item.brand === 'clo'} />}
           </article>
         </li>
       ))}

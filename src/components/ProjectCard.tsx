@@ -14,6 +14,7 @@ export function ProjectCard({ project, onClick, index }: {
   const presentation = projectPresentation(project.title);
   const cover = project.coverImage;
   const noCover = !cover || brokenCover === cover;
+  const suffix = project.title.match(/\s+(\(\d{4}(?:\.\d{2})?(?:\s*[~–—-]\s*(?:\d{4}(?:\.\d{2})?|현재))?\))$/);
   const tags = project.tags.slice(0, 2);
 
   useEffect(() => {
@@ -21,16 +22,14 @@ export function ProjectCard({ project, onClick, index }: {
   }, [cover]);
 
   return (
-    <li className="project-card" onClick={onClick}>
-      <h2>{project.title}</h2>
-      <div className="project-cover">
-        {!noCover ? (
+    <li className={noCover ? "project-card project-card-text" : "project-card"} onClick={onClick}>
+      <h2>{suffix ? <>{project.title.slice(0, suffix.index)}<span className="project-card-period">{suffix[0]}</span></> : project.title}</h2>
+      {!noCover && (
+        <div className="project-cover">
           <img ref={imageRef} src={cover} alt="" loading={index > 2 ? 'lazy' : 'eager'}
             onError={() => setBrokenCover(cover)} width={480} height={270} />
-        ) : (
-          <span><strong>SCREENSHOT / {String(index + 1).padStart(2, '0')}</strong>{presentation?.note ?? '프로젝트 이미지'}</span>
-        )}
-      </div>
+        </div>
+      )}
       <p className="project-description">{presentation?.summary || project.description}</p>
       {presentation && <p className="project-metric">{presentation.metric}</p>}
       <div className="project-card-bottom">

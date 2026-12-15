@@ -414,3 +414,53 @@
   .page-title { margin-block-end: 20px; }
   .about-hero .about-lead { font-size: clamp(1.6rem, 6.9vw, 2.2rem); }
 }
+
+/* Layout review: content, media and branding are intentionally unchanged. */
+.about-hero .about-lead span { display: block; }
+.about-profile-panel { align-self: center; }
+.about-profile-panel .about-copy > :first-child { font-weight: 600; color: var(--ink); }
+.about-full-intro .about-copy { max-inline-size: 52rem; }
+.about-page .highlight-card h3 {
+  font-size: clamp(1.05rem, 1.7vw, 1.52rem);
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.about-page .highlight-card p { margin-block-start: 8px; }
+.about-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.about-footer .contact-links { margin: 0; }
+.about-footer .small-button { min-block-size: 38px; }
+
+.project-card .project-card-period {
+  display: block;
+  font-size: .7em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-block-start: 3px;
+}
+.project-card.project-card-text h2 { min-block-size: 0; }
+.project-subtitle + .project-grid > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+.project-subtitle + .project-grid > :last-child:nth-child(3n + 1):has(.project-cover) { grid-column: auto; }
+
+.career-topic-index { margin-block: 12px 22px; padding: 12px; background: var(--canvas); border: 1px solid var(--line); }
+.career-copy .career-topic-index ul { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+.career-topic-index a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+.career-copy h3[id] { scroll-margin-block-start: 112px; }
+.career-topic-period { color: var(--muted); font-size: .84em; font-weight: 500; }
+
+@media (min-width: 900px) {
+  .project-grid-featured > .project-card.project-card-text:first-child { display: flex; }
+}
+@media (max-width: 1199px) {
+  .project-subtitle + .project-grid > :last-child:nth-child(3n + 1) { grid-column: auto; }
+  .project-subtitle + .project-grid > .project-card-text:last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
+}
+
+.about-page .highlight-number {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: clamp(1.3rem, 2.4vw, 1.95rem);
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
