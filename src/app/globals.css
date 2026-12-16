@@ -855,3 +855,6 @@
 .career-publishing { margin-block-start: clamp(28px, 4vw, 48px); padding-block-start: 20px; border-block-start: 1px solid var(--line); }
 .career-publishing-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-block-end: 20px; }
 .career-publishing-heading h3 { font-size: 1.125rem; font-weight: 700; }
+
+.career-freelance { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-block-start: 18px; padding-block-start: 14px; border-block-start: 1px solid var(--line); }
+.career-freelance .career-period { margin: 0; }

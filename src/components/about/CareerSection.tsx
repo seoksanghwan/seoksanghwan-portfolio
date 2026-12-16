@@ -118,6 +118,10 @@ export function CareerSection({ publishingArchive }: { publishingArchive?: strin
             </a>
           </div>
           <CareerTimeline items={publishers} heading="h4" />
+          <p className="career-freelance">
+            <span className="career-period">2017</span>
+            <strong>웹 퍼블리싱 외주</strong>
+          </p>
         </section>
       )}
     </>
