@@ -117,6 +117,8 @@ export function CareerSection({ publishingArchive }: { publishingArchive?: strin
   if (!publishingArchive) return <CareerTimeline items={items} />;
 
   const publishers = items.filter(({ role }) => role === '웹 퍼블리셔');
+  const freelance: Employment = { name: '웹 퍼블리싱', role: '외주', period: '2017', icon: 'freelance' };
+  const publishingTimeline = publishers.flatMap((item) => item.brand === 'joinsm' ? [freelance, item] : [item]);
   return (
     <>
       <CareerTimeline items={items.filter(({ role }) => role !== '웹 퍼블리셔')} />
@@ -128,7 +130,7 @@ export function CareerSection({ publishingArchive }: { publishingArchive?: strin
               퍼블리싱 기록 (외주 포함) ↗
             </a>
           </div>
-          <CareerTimeline items={[...publishers, { name: '웹 퍼블리싱', role: '외주', period: '2017', icon: 'freelance' }]} heading="h4" />
+          <CareerTimeline items={publishingTimeline} heading="h4" />
         </section>
       )}
     </>
