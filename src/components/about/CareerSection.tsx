@@ -83,20 +83,43 @@ function getEmployments(): Employment[] {
   });
 }
 
-export function CareerSection() {
+function CareerTimeline({ items, heading: Heading = 'h3' }: { items: Employment[]; heading?: 'h3' | 'h4' }) {
   return (
     <ol className="career-timeline">
-      {getEmployments().map((item) => (
+      {items.map((item) => (
         <li className="career-timeline-item" key={item.name}>
           {item.brand && <Mark brand={item.brand} />}
           <article className="career-entry">
             {item.period && <p className="career-period">{item.period}</p>}
-            <h2>{item.name}{item.role && <span>{item.role}</span>}</h2>
+            <Heading className="career-company">{item.name}{item.role && <span>{item.role}</span>}</Heading>
             <p className="career-summary">{item.summary}</p>
             {item.details && <CareerDetails markdown={item.details} withIndex={item.brand === 'clo'} />}
           </article>
         </li>
       ))}
     </ol>
+  );
+}
+
+export function CareerSection({ publishingArchive }: { publishingArchive?: string } = {}) {
+  const items = getEmployments();
+  if (!publishingArchive) return <CareerTimeline items={items} />;
+
+  const publishers = items.filter(({ role }) => role === '웹 퍼블리셔');
+  return (
+    <>
+      <CareerTimeline items={items.filter(({ role }) => role !== '웹 퍼블리셔')} />
+      {publishers.length > 0 && (
+        <section className="career-publishing" aria-labelledby="career-publishing-heading">
+          <div className="career-publishing-heading">
+            <h3 id="career-publishing-heading">웹 퍼블리싱 경력</h3>
+            <a className="small-button" href={publishingArchive} target="_blank" rel="noreferrer">
+              퍼블리싱 기록 (외주 포함) ↗
+            </a>
+          </div>
+          <CareerTimeline items={publishers} heading="h4" />
+        </section>
+      )}
+    </>
   );
 }
