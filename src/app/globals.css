@@ -86,8 +86,8 @@
 .company-mark-tile { display:grid; place-items:center; width: var(--career-tile); aspect-ratio:1; padding: 10px; border: 1px solid #e1e3e7; border-radius: 12px; background:#fff; }
 .company-mark { display:block; max-width:100%; height: auto; object-fit:contain; }
 .career-entry { min-width:0; padding-bottom: 4px; }
-.career-entry h2 { display:flex; align-items:baseline; flex-wrap:wrap; gap: 3px 10px; font-size: 21px; font-weight: 700; line-height: 1.35; overflow-wrap:anywhere; }
-.career-entry h2 span { color: var(--muted); font-size: 14px; font-weight: 500; }
+.career-entry .career-company { display:flex; align-items:baseline; flex-wrap:wrap; gap: 3px 10px; font-size: 21px; font-weight: 700; line-height: 1.35; overflow-wrap:anywhere; }
+.career-entry .career-company span { color: var(--muted); font-size: 14px; font-weight: 500; }
 .career-period { color:var(--muted); font-size:13px; line-height:1.5; margin-bottom: 3px; }
 .career-summary { margin-top: 6px; font-size: 15px; line-height: 1.55; color:var(--ink); word-break:keep-all; }
 .career-copy { color: var(--muted); font-size: 14px; line-height: 1.65; margin-top: 15px; padding-top: 2px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -182,8 +182,8 @@
   .career-timeline-item { gap: 11px; padding-left: 14px; }
   .career-timeline-item::before { left: -1px; width: 9px; height: 9px; }
   .company-mark-tile { border-radius: 9px; padding: 7px; }
-  .career-entry h2 { font-size: 17px; }
-  .career-entry h2 span, .career-period { font-size: 12px; }
+  .career-entry .career-company { font-size: 17px; }
+  .career-entry .career-company span, .career-period { font-size: 12px; }
   .career-summary { font-size: 13px; }
   .career-copy { font-size: 13px; }
   .site-sidebar { padding: 10px 16px 0; }
@@ -221,13 +221,13 @@
   }
   .page-title, .page-section > .profile-name { font-size: calc(2.2 * var(--reading-size) - 1px); }
   .about-lead { font-size: calc(2 * var(--reading-size) - 1px); }
-  .section-heading h2, .page-section > h2, .project-subtitle, .career-entry h2 { font-size: calc(1.35 * var(--reading-size) - 1px); }
+  .section-heading h2, .page-section > h2, .project-subtitle, .career-entry .career-company { font-size: calc(1.35 * var(--reading-size) - 1px); }
   .case-card h3, .project-card h2, .highlight-card h3, .career-copy h3 { font-size: calc(1.12 * var(--reading-size) - 1px); }
   .about-copy, .career-summary, .career-copy, .case-summary, .highlight-card p,
   .project-description, .education-card, .skill-table > div, .project-dialog-lead,
   .project-dialog .markdown-body.portfolio-markdown { font-size: calc(var(--reading-size) - 1px); }
   .career-summary, .career-copy { max-inline-size: 52rem; }
-  .page-caption, .eyebrow, .case-role, .career-entry h2 span { font-size: calc(.9 * var(--reading-size) - 1px); }
+  .page-caption, .eyebrow, .case-role, .career-entry .career-company span { font-size: calc(.9 * var(--reading-size) - 1px); }
   .project-metric { font-size: calc(.95 * var(--reading-size) - 1px); }
   .case-stat, .case-stat small,
   .case-result small, .small-button, .portfolio-footer, .career-period, .project-cover span,
@@ -851,3 +851,8 @@
     display: none;
   }
 }
+
+.career-publishing { margin-block-start: clamp(28px, 4vw, 48px); padding-block-start: 20px; border-block-start: 1px solid var(--line); }
+.career-publishing-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-block-end: 20px; }
+.career-publishing-heading h3 { font-size: 1.125rem; font-weight: 700; }
+

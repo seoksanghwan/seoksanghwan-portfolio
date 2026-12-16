@@ -12,13 +12,24 @@ const brands = {
 } as const;
 
 type Brand = keyof typeof brands;
-type Employment = { name: string; role?: string; period?: string; summary: string; details?: string; brand?: Brand };
+type Employment = { name: string; role?: string; period?: string; summary?: string; details?: string; brand?: Brand; icon?: 'freelance' };
 
 function Mark({ brand }: { brand: Brand }) {
   const { image, width, height } = brands[brand];
   return (
     <div className="company-mark-tile">
       <Image className="company-mark" loading="eager" unoptimized src={`/images/portfolio/${image}`} alt="" width={width} height={height} />
+    </div>
+  );
+}
+
+function FreelanceMark() {
+  return (
+    <div className="company-mark-tile" aria-hidden="true">
+      <svg className="company-mark" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#30343b" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="7" width="18" height="13" rx="3" />
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12.5a20 20 0 0 0 18 0M12 12v3" />
+      </svg>
     </div>
   );
 }
@@ -83,20 +94,45 @@ function getEmployments(): Employment[] {
   });
 }
 
-export function CareerSection() {
+function CareerTimeline({ items, heading: Heading = 'h3' }: { items: Employment[]; heading?: 'h3' | 'h4' }) {
   return (
     <ol className="career-timeline">
-      {getEmployments().map((item) => (
+      {items.map((item) => (
         <li className="career-timeline-item" key={item.name}>
-          {item.brand && <Mark brand={item.brand} />}
+          {item.brand ? <Mark brand={item.brand} /> : item.icon === 'freelance' ? <FreelanceMark /> : null}
           <article className="career-entry">
             {item.period && <p className="career-period">{item.period}</p>}
-            <h2>{item.name}{item.role && <span>{item.role}</span>}</h2>
-            <p className="career-summary">{item.summary}</p>
+            <Heading className="career-company">{item.name}{item.role && <span>{item.role}</span>}</Heading>
+            {item.summary && <p className="career-summary">{item.summary}</p>}
             {item.details && <CareerDetails markdown={item.details} withIndex={item.brand === 'clo'} />}
           </article>
         </li>
       ))}
     </ol>
+  );
+}
+
+export function CareerSection({ publishingArchive }: { publishingArchive?: string } = {}) {
+  const items = getEmployments();
+  if (!publishingArchive) return <CareerTimeline items={items} />;
+
+  const publishers = items.filter(({ role }) => role === '웹 퍼블리셔');
+  const freelance: Employment = { name: '웹 퍼블리싱', role: '외주', period: '2017', icon: 'freelance' };
+  const publishingTimeline = publishers.flatMap((item) => item.brand === 'joinsm' ? [freelance, item] : [item]);
+  return (
+    <>
+      <CareerTimeline items={items.filter(({ role }) => role !== '웹 퍼블리셔')} />
+      {publishers.length > 0 && (
+        <section className="career-publishing" aria-labelledby="career-publishing-heading">
+          <div className="career-publishing-heading">
+            <h3 id="career-publishing-heading">웹 퍼블리싱 경력</h3>
+            <a className="small-button" href={publishingArchive} target="_blank" rel="noreferrer">
+              퍼블리싱 기록 (외주 포함) ↗
+            </a>
+          </div>
+          <CareerTimeline items={publishingTimeline} heading="h4" />
+        </section>
+      )}
+    </>
   );
 }
