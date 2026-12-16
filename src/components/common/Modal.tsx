@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
-export function Modal({ children, onClose, labelId, className = '', animateExit = false }: {
+export function Modal({ children, onClose, labelId, className = '', animateExit = false, closeRequested = false }: {
   children: ReactNode | ((requestClose: () => void) => ReactNode);
   onClose: () => void;
   labelId: string;
   className?: string;
   animateExit?: boolean;
+  closeRequested?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isClosing = useRef(false);
@@ -25,19 +26,19 @@ export function Modal({ children, onClose, labelId, className = '', animateExit 
       if (exitTimer.current !== null) clearTimeout(exitTimer.current);
       dialog.close();
       document.body.style.overflow = before;
-      if (focusBefore instanceof HTMLElement) focusBefore.focus();
+      if (focusBefore instanceof HTMLElement) focusBefore.focus({ preventScroll: true });
     };
   }, []);
 
-  function finishClose() {
+  const finishClose = useCallback(() => {
     if (exitTimer.current !== null) {
       clearTimeout(exitTimer.current);
       exitTimer.current = null;
     }
     onClose();
-  }
+  }, [onClose]);
 
-  function requestClose() {
+  const requestClose = useCallback(() => {
     if (isClosing.current) return;
     isClosing.current = true;
     if (!animateExit || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -47,7 +48,11 @@ export function Modal({ children, onClose, labelId, className = '', animateExit 
     setClosing(true);
     // Fallback if the browser cancels or does not dispatch animationend.
     exitTimer.current = setTimeout(finishClose, 340);
-  }
+  }, [animateExit, finishClose]);
+
+  useEffect(() => {
+    if (closeRequested) requestClose();
+  }, [closeRequested, requestClose]);
 
   return (
     <dialog ref={dialogRef} aria-labelledby={labelId} className={`portfolio-dialog ${className}`}
