@@ -9,7 +9,7 @@ import { MarkdownContent } from './MarkdownContent';
 
 type Detail = { status: 'loading' } | { status: 'ok'; markdown: string } | { status: 'error' };
 
-export function ProjectModal({ project, number, onClose }: { project: ProjectPost; number: number; onClose: () => void }) {
+export function ProjectModal({ project, number, onClose, closeRequested = false }: { project: ProjectPost; number: number; onClose: () => void; closeRequested?: boolean }) {
   const presentation = projectPresentation(project.title);
   const summary = presentation?.summary || project.description;
   const [detail, setDetail] = useState<Detail>({ status: 'loading' });
@@ -31,7 +31,7 @@ export function ProjectModal({ project, number, onClose }: { project: ProjectPos
   }, [project.id, attempt]);
 
   return (
-    <Modal onClose={onClose} labelId="project-modal-title" className="project-dialog editorial-drawer" animateExit>
+    <Modal onClose={onClose} labelId="project-modal-title" className="project-dialog editorial-drawer" animateExit closeRequested={closeRequested}>
       {(requestClose) => <>
       <CasePanelHeader number={number} period={[project.startDate, project.endDate].filter(Boolean).join(' – ')} onClose={requestClose} />
       <div className="project-dialog-content case-panel-content">
