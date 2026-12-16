@@ -12,13 +12,24 @@ const brands = {
 } as const;
 
 type Brand = keyof typeof brands;
-type Employment = { name: string; role?: string; period?: string; summary: string; details?: string; brand?: Brand };
+type Employment = { name: string; role?: string; period?: string; summary?: string; details?: string; brand?: Brand; icon?: 'freelance' };
 
 function Mark({ brand }: { brand: Brand }) {
   const { image, width, height } = brands[brand];
   return (
     <div className="company-mark-tile">
       <Image className="company-mark" loading="eager" unoptimized src={`/images/portfolio/${image}`} alt="" width={width} height={height} />
+    </div>
+  );
+}
+
+function FreelanceMark() {
+  return (
+    <div className="company-mark-tile" aria-hidden="true">
+      <svg className="company-mark" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#30343b" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="7" width="18" height="13" rx="3" />
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12.5a20 20 0 0 0 18 0M12 12v3" />
+      </svg>
     </div>
   );
 }
@@ -88,11 +99,11 @@ function CareerTimeline({ items, heading: Heading = 'h3' }: { items: Employment[
     <ol className="career-timeline">
       {items.map((item) => (
         <li className="career-timeline-item" key={item.name}>
-          {item.brand && <Mark brand={item.brand} />}
+          {item.brand ? <Mark brand={item.brand} /> : item.icon === 'freelance' ? <FreelanceMark /> : null}
           <article className="career-entry">
             {item.period && <p className="career-period">{item.period}</p>}
             <Heading className="career-company">{item.name}{item.role && <span>{item.role}</span>}</Heading>
-            <p className="career-summary">{item.summary}</p>
+            {item.summary && <p className="career-summary">{item.summary}</p>}
             {item.details && <CareerDetails markdown={item.details} withIndex={item.brand === 'clo'} />}
           </article>
         </li>
@@ -117,11 +128,7 @@ export function CareerSection({ publishingArchive }: { publishingArchive?: strin
               퍼블리싱 기록 (외주 포함) ↗
             </a>
           </div>
-          <CareerTimeline items={publishers} heading="h4" />
-          <p className="career-freelance">
-            <span className="career-period">2017</span>
-            <strong>웹 퍼블리싱 외주</strong>
-          </p>
+          <CareerTimeline items={[...publishers, { name: '웹 퍼블리싱', role: '외주', period: '2017', icon: 'freelance' }]} heading="h4" />
         </section>
       )}
     </>
