@@ -11,6 +11,11 @@ export default function CareerPage() {
       <section aria-label="경력 목록">
         <h2 className="editorial-section-heading career-index-heading" data-section="01">경력</h2>
         <CareerSection />
+        <div className="contact-links">
+          <a className="small-button" href="https://github.com/seoksanghwan/prev-Project-List/blob/master/README.md" target="_blank" rel="noreferrer">
+            이전 웹 퍼블리싱 기록 ↗
+          </a>
+        </div>
       </section>
       <section className="page-section" aria-labelledby="education">
         <h2 id="education" className="editorial-section-heading" data-section="02">학력 및 교육</h2>
