@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "석상환 | 프론트엔드 개발자 포트폴리오",
   description: "프론트엔드 개발자 석상환의 포트폴리오입니다.",
   robots: process.env.VERCEL_ENV === 'preview' ? { index: false, follow: false } : undefined,
+  verification: process.env.VERCEL_ENV === 'production' ? { google: 'LwYiTS6QN27QsVsLTKlzNCgYn_I-i6lIWYt3xQe2u3g' } : undefined,
   openGraph: {
     title: "석상환 | 프론트엔드 개발자 포트폴리오",
     description: "프론트엔드 개발자 석상환의 포트폴리오입니다.",
